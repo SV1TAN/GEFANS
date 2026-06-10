@@ -1,0 +1,142 @@
+GEFANS MSYS2/MINGW64 portable themed package report
+Date: Wed Jun 10 20:14:19 EEST 2026
+Version: v3.78
+MSYSTEM=MINGW64
+MINGW_PREFIX=/mingw64
+
+Policy: copy the normal MINGW64 shared package plus GTK2 runtime data under gtk-runtime/mingw64.
+The launchers use only relative paths inside the package for GTK_DATA_PREFIX, GTK_EXE_PREFIX, GTK_PATH and HOME.
+This allows the nicer GTK2 theme/decoration to work on another Windows PC without a C:\msys64 installation.
+
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/share/themes <= /mingw64/share/themes
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/share/gtk-2.0 <= /mingw64/share/gtk-2.0
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/share/icons <= /mingw64/share/icons
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/etc/gtk-2.0 <= /mingw64/etc/gtk-2.0
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/lib/gtk-2.0 <= /mingw64/lib/gtk-2.0
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/lib/gdk-pixbuf-2.0 <= /mingw64/lib/gdk-pixbuf-2.0
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/etc/fonts <= /mingw64/etc/fonts
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/share/fontconfig <= /mingw64/share/fontconfig
+TREE GEFANS_v3.78_msys2_mingw64_themed_win64_pkg/gtk-runtime/mingw64/share/glib-2.0 <= /mingw64/share/glib-2.0
+GTKRC home/.gtkrc-2.0 <= generated fallback
+
+Themed package size summary:
+137M	GEFANS_v3.78_msys2_mingw64_themed_win64_pkg
+
+Top-level package entries:
+COPYING
+README.md
+README_PORTABLE_THEMED_MINGW64.txt
+edit.dll
+gefans.exe
+gspawn-win64-helper-console.exe
+gspawn-win64-helper.exe
+gtk-runtime
+gtk-runtime/mingw64
+home
+home/.gtkrc-2.0
+libLerc.dll
+libasprintf-0.dll
+libatk-1.0-0.dll
+libatomic-1.dll
+libb2-1.dll
+libbrotlicommon.dll
+libbrotlidec.dll
+libbrotlienc.dll
+libbz2-1.dll
+libcairo-2.dll
+libcairo-gobject-2.dll
+libcairo-script-interpreter-2.dll
+libcharset-1.dll
+libcrypto-3-x64.dll
+libdatrie-1.dll
+libdeflate.dll
+libexpat-1.dll
+libffi-8.dll
+libfontconfig-1.dll
+libformw6.dll
+libfreetype-6.dll
+libfribidi-0.dll
+libgailutil-18.dll
+libgcc_s_seh-1.dll
+libgdk-win32-2.0-0.dll
+libgdk_pixbuf-2.0-0.dll
+libgfortran-5.dll
+libgif-7.dll
+libgio-2.0-0.dll
+libgirepository-2.0-0.dll
+libglib-2.0-0.dll
+libgmodule-2.0-0.dll
+libgmp-10.dll
+libgmpxx-4.dll
+libgobject-2.0-0.dll
+libgomp-1.dll
+libgraphite2.dll
+libgthread-2.0-0.dll
+libgtk-win32-2.0-0.dll
+libharfbuzz-0.dll
+libharfbuzz-gobject-0.dll
+libharfbuzz-raster-0.dll
+libharfbuzz-subset-0.dll
+libharfbuzz-vector-0.dll
+libhistory8.dll
+libiconv-2.dll
+libintl-8.dll
+libisl-23.dll
+libjbig-0.dll
+libjpeg-8.dll
+liblzma-5.dll
+liblzo2-2.dll
+libmenuw6.dll
+libmpc-3.dll
+libmpdec++-4.dll
+libmpdec-4.dll
+libmpfr-6.dll
+libncurses++w6.dll
+libncursesw6.dll
+libopenblas.dll
+libpanelw6.dll
+libpango-1.0-0.dll
+libpangocairo-1.0-0.dll
+libpangoft2-1.0-0.dll
+libpangowin32-1.0-0.dll
+libpcre2-16-0.dll
+libpcre2-32-0.dll
+libpcre2-8-0.dll
+libpcre2-posix-3.dll
+libpixman-1-0.dll
+libpng16-16.dll
+libpython3.14.dll
+libpython3.dll
+libquadmath-0.dll
+libreadline8.dll
+librsvg-2-2.dll
+libsharpyuv-0.dll
+libsqlite3-0.dll
+libssl-3-x64.dll
+libstdc++-6.dll
+libsystre-0.dll
+libtermcap-0.dll
+libthai-0.dll
+libtiff-6.dll
+libtiffxx-6.dll
+libtre-5.dll
+libturbojpeg.dll
+libwebp-7.dll
+libwebpdecoder-3.dll
+libwebpdemux-2.dll
+libwebpmux-3.dll
+libwinpthread-1.dll
+libxml2-16.dll
+libxxhash.dll
+libzstd.dll
+package_dll_report.txt
+package_mingw64_themed_report.txt
+run_gefans.bat
+run_gefans_console.bat
+run_gefans_mingw64_portable_theme.bat
+run_gefans_mingw64_portable_theme_console.bat
+run_gefans_mingw64_portable_theme_hidden.vbs
+tcl86.dll
+tk86.dll
+version_history.txt
+zlib1.dll

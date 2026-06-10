@@ -1,0 +1,2 @@
+The designs coffee.nec, 5_el_wbeam_PA2AWU.nec and VE4MAfeed.nec are copies from 4nec2.
+The design Rara_ref_ant_275MHz.nec is a parabolic antenna that I have imported stl file generated from gmsh.

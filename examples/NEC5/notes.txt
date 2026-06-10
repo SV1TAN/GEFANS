@@ -1,0 +1,5 @@
+These examples show how NEC5 can simulate complex structures and give results very close to those of commercial packages costing thousands of dollars.
+There are examples of an horn antenna for 850MHz, a cavity bpf and a pcb hairpin filter. The hairpin filter use the Sommerfeld ground for the dielectrics (FR4).
+All these designs have been have been imported from an stl mesh file (from gmsh) using the gefans embedded stl to nec5 nl card converter.
+You can find the paper for the horn antenna at: https://www.researchgate.net/publication/316849524_Coaxial_Feed_Pyramidal_Horn_Antenna_with_High_Efficiency.
+The simulation of the filters is using the embedded gefans s parameter extraction tool which makes multiple runs of the NEC5 (1 run for each source/port) in order to extract the s parameters.

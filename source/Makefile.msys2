@@ -1,0 +1,84 @@
+# GEFANS Windows/MSYS2 build makefile
+# Run from "MSYS2 MINGW64" or "MSYS2 UCRT64" shell.
+
+PNG ?= yes
+EXE := gefans.exe
+
+CC ?= gcc
+PKG_CONFIG ?= pkg-config
+
+CFLAGS ?= -O2 -g -Wall
+CFLAGS += -mwindows -D_WIN32_WINNT=0x0601 -Wno-deprecated-declarations
+
+# MSYS2 UCRT64-specific GTK2/GdkPixbuf workaround.
+# MINGW64/MXE/Linux keep the normal XPM window icon path.
+ifeq ($(MSYSTEM),UCRT64)
+CFLAGS += -DGEFANS_DISABLE_XPM_WINDOW_ICON
+endif
+
+CFLAGS += $(shell $(PKG_CONFIG) gtk+-2.0 gmodule-2.0 --cflags)
+
+LDLIBS := $(shell $(PKG_CONFIG) gtk+-2.0 gmodule-2.0 --libs) -lm
+EXTRA_LDFLAGS ?=
+
+# Optional embedded NEC2 LAPACK/OpenBLAS path for MSYS2 MINGW64/UCRT64.
+# Default is enabled, matching Makefile.mxe and the current GEFANS defaults.
+# If OpenBLAS is not installed in MSYS2, build with:
+#   make -f Makefile.msys2 INTERNAL_NEC2_LAPACK=no
+# or install it, for example:
+#   pacman -S mingw-w64-x86_64-openblas        # MINGW64
+#   pacman -S mingw-w64-ucrt-x86_64-openblas   # UCRT64
+INTERNAL_NEC2_LAPACK ?= yes
+OPENBLAS_LIBS ?= $(shell $(PKG_CONFIG) --libs openblas 2>/dev/null)
+ifeq ($(OPENBLAS_LIBS),)
+OPENBLAS_LIBS := -lopenblas
+endif
+ifeq ($(INTERNAL_NEC2_LAPACK),yes)
+NEC2C_LAPACK_CFLAGS = -DHAVE_LAPACK -DGEFANS_INTERNAL_NEC2_LAPACK=1
+LDLIBS += $(OPENBLAS_LIBS)
+endif
+
+ifeq ($(PNG),yes)
+CFLAGS += -DHAVE_LIBPNG
+PNG_LIBS ?= -lpng -lz
+LDLIBS += $(PNG_LIBS)
+endif
+
+OBJS = gefans.o xwin.o nec_card_help.o parse_input.o parse_output.o draw.o draw_opaque.o freqplot.o postscript.o \
+       stl2nec5_cli.o gmsh2nec5_cli.o wiregrid_stl2nec_core.o wiregrid_msh2nec.o \
+       parallel_embedded.o NEC_SnP_extract_embedded.o \
+       third_party/nec2c_serial/nec2c_embedded_api.o \
+       third_party/nec2c_serial/nec2c_calculations.o \
+       third_party/nec2c_serial/nec2c_geometry.o \
+       third_party/nec2c_serial/nec2c_input.o \
+       third_party/nec2c_serial/nec2c_matrix.o \
+       third_party/nec2c_serial/nec2c_network.o \
+       third_party/nec2c_serial/nec2c_shared.o \
+       third_party/nec2c_serial/nec2c_fields.o \
+       third_party/nec2c_serial/nec2c_ground.o \
+       third_party/nec2c_serial/nec2c_main.o \
+       third_party/nec2c_serial/nec2c_misc.o \
+       third_party/nec2c_serial/nec2c_radiation.o \
+       third_party/nec2c_serial/nec2c_somnec.o
+
+all: $(EXE)
+
+$(EXE): $(OBJS)
+	$(CC) $(CFLAGS) $(EXTRA_LDFLAGS) $(OBJS) $(LDLIBS) -o $@
+
+parallel_embedded.o: parallel.c
+	$(CC) $(CFLAGS) -Dmain=gefans_parallel_main -std=c11 -c parallel.c -o $@
+
+NEC_SnP_extract_embedded.o: NEC_SnP_extract.c
+	$(CC) $(CFLAGS) -Dmain=gefans_snp_main -Wno-misleading-indentation -Wno-unused-function -c NEC_SnP_extract.c -o $@
+
+NEC2C_EMB_CFLAGS = -Ithird_party/nec2c_serial -Dmain=nec2c_embedded_main_raw -Dexit=nec2c_embedded_exit -Dusage=nec2c_usage $(NEC2C_LAPACK_CFLAGS)
+
+third_party/nec2c_serial/nec2c_embedded_api.o: third_party/nec2c_serial/nec2c_embedded_api.c
+	$(CC) $(CFLAGS) -Ithird_party/nec2c_serial $(NEC2C_LAPACK_CFLAGS) -c $< -o $@
+
+third_party/nec2c_serial/nec2c_%.o: third_party/nec2c_serial/%.c
+	$(CC) $(CFLAGS) $(NEC2C_EMB_CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) third_party/nec2c_serial/*.o $(EXE)

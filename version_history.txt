@@ -1,0 +1,2120 @@
+GEFANS v3.78
+- Optimized 2D Polar radiation-pattern marker picking for dense RP grids.
+- The marker picker now computes the polar plot geometry/gain range once per click and tests only the displayed theta/phi cut, avoiding repeated full-grid range scans.
+- This keeps large RP grids responsive while preserving the existing marker behavior and readout.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.78.
+
+GEFANS v3.78
+
+- Reduced the on-screen LD/load marker size and made it follow the same projected segment-size rule used by source markers, with a smaller maximum clamp.
+- Draw LD/load markers before EX/source markers so a coincident source remains visible instead of being covered by the green LD square.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.78.
+
+GEFANS v3.78
+
+- GitHub export cleanup: create_git_folder.sh and create_git_folder.bat now copy only the minimal public GitHub tree.
+- Removed extra support notes and the separate MSYS2 shared package script from the generated GIT_FOLDER; the public README now contains the relevant concise Linux/Windows build and run guidance.
+- Made the public build_windows_msys2_mingw64_themed_pkg.sh self-contained for GitHub use, so the generated GitHub tree needs only that Windows build script.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.78.
+
+GEFANS v3.78
+================
+- Updated all repository build scripts so staged compilation work is placed directly under build/<script-name>/ instead of build/_work/<script-name>/.
+- Removed the intermediate _work directory from Linux, MXE, MSYS2 shared/static and themed package build flows.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.78.
+
+GEFANS v3.73
+================
+- Hardened cleanup for S-parameter runs that use frequency-parallel solver helpers.
+- S-parameter temp trees are now removed recursively before and after non-debug runs, including nested temp/sim_results/fr* directories left by NEC5 parallel jobs.
+- Keeps the debug/keep-temp workflow for inspection when requested.
+
+GEFANS v3.72
+================
+- Hardened cleanup for frequency-parallel simulation working folders.
+- The embedded parallel helper now removes the previous sim_results tree before creating new frN split-frequency jobs on both Windows and Linux paths.
+- Windows recursive cleanup now clears read-only attributes and retries briefly, reducing stale frN leftovers after interrupted or external NEC5 parallel runs.
+
+GEFANS v3.71
+- Added 4nec2-style engineering/unit suffix evaluation for numeric expressions and temporary solver deck numericization.
+- Numeric fields and SY/PA expressions such as 36.82pF, 10nH, 4.7k, 12mm, 2.5cm, 3ft and similar forms are converted to raw NEC numeric values before writing the temporary deck.
+- This fixes LD cards that referenced a symbolic capacitance such as C when the symbol value used a pF suffix, and also handles direct LD capacitance values written as pF.
+- Kept the v3.70 NEC5 SY/PA stripping, v3.69 blank-line removal, v3.68 whitespace normalization, and previous 4nec2 compatibility fixes.
+
+GEFANS v3.70
+================
+- NEC5 solver compatibility fix: temporary solver decks now remove SY/PA
+  parameter-definition cards after evaluating them and numericizing all dependent
+  fields.  This avoids NEC5 DATAGN errors on 4nec2 equation decks that still
+  contain SY records.
+- Build-warning cleanup in xwin.c: removed unused old single-variable SY/PA
+  helper parsers and widened a diagnostic buffer in find_param_var_in_lines().
+- Runtime VERSION metadata and build package defaults updated to v3.70.
+
+GEFANS v3.69
+================
+
+- Temporary solver decks now omit blank/empty lines after 4nec2 comment stripping and space normalization.  This avoids NEC4/NEC5 failures on decks that contain decorative blank records.
+- Runtime VERSION metadata and build package defaults updated to v3.69.
+
+GEFANS v3.68
+- Normalized whitespace in generated temporary solver NEC decks: tabs and runs of spaces are collapsed to a single space before running internal/external solvers.
+- This improves compatibility with NEC4/NEC5 command-line solvers for 4nec2 example decks that use tabs or multiple spaces, while preserving all v3.67 numericization and 4nec2 preprocessing fixes.
+- Runtime VERSION metadata and build package defaults updated to v3.68.
+
+GEFANS v3.67
+- Fixed 4nec2-symbol numericization for solver temporary decks so the two-character NEC card mnemonic is preserved before evaluating symbolic fields.
+- This prevents variables such as FR from rewriting an FR card label into a number, which could make the internal/external solver run fail even though the geometry view looked correct.
+- Runtime VERSION metadata and build package defaults updated to v3.67.
+
+GEFANS v3.66
+- Added 4nec2 predefined unit constants used by many example decks: m=1, cm=0.01, mm=0.001, in=0.0254, and ft=0.3048.
+- This fixes decks such as 4elQuad.nec that use active definitions like `SY Inp=mm` or optional `SY Scal=ft` before geometry/simulation preprocessing.
+- Extended the simulation-side PA/SY scanner to collect multiple comma-separated definitions on one SY/PA line, e.g. `SY LL=L^2, LM=LL*.0128, ...`.
+- Runtime VERSION metadata and build package defaults updated to v3.66.
+
+
+
+GEFANS v3.65
+- Extended 4nec2-style comment preprocessing (#, ! and ') to the input geometry/view parser, not only to the solver temporary deck path.
+- Whole-line #/!/' comments are ignored for structure display, and inline #/!/' comments are stripped from executable NEC cards before geometry parsing.
+- Standard NEC CM/CE comment cards are preserved as normal NEC comments.
+- Runtime VERSION metadata and build package defaults updated to v3.65.
+
+GEFANS v3.64
+- Fixed a C string literal typo in the automatic XQ insertion code introduced in v3.62; `XQ 0\n` is now emitted correctly when needed.
+- Keeps the v3.62 compatibility changes: nested SY/PA comma handling, 4nec2-style expression functions/operators in solver temp-deck preprocessing, and automatic `XQ 0` insertion before `EN` when no post-`GE` `RP` or `XQ` card exists.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.64.
+
+GEFANS v3.61
+- Extended the PA/SY expression evaluator for 4nec2-style decks with common functions such as min(), max(), abs(), atn()/atan(), sin(), cos(), tan(), sqrt(), log(), exp(), pow(), and the ^ power operator.
+- This fixes 4nec2 examples whose SY definitions or geometry cards contain expressions such as max(...), min(...), abs(...), atn(...), or (... )^0.5 before the solver temp deck is generated.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.61.
+
+GEFANS v3.60
+- Moved 4nec2-style comment-marker compatibility to the GEFANS simulation preprocessing path so all selected solvers receive a clean temporary NEC deck.
+- Whole-line comments starting with #, !, or ' are skipped when writing the temporary solver input.
+- Inline comments beginning with #, !, or ' are stripped from executable NEC cards before the temporary solver input is written; CM/CE comment-card text is preserved.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.60.
+
+GEFANS v3.58
+- Internal NEC2 built-in solver: extended nec2c whole-line comment handling so lines beginning with #, !, or apostrophe are skipped as comments before NEC card parsing.
+- Kept the v3.57 long physical-line discard fix for overlong comment/input lines.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.58.
+
+GEFANS v3.57
+- Internal NEC2 built-in solver: fixed overlong physical input lines so excess characters are discarded instead of being parsed as a new NEC card.
+- This prevents long comment lines from aborting the embedded solver with bogus card/comment-label errors.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.57.
+
+GEFANS v3.56
+- Fixed Windows/MSYS2 build wrapper scripts so themed/wrapper scripts call root build helpers by absolute root path after staged build-tree setup.
+- Build scripts continue to keep generated build outputs under build/ without copying scripts into build.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.56.
+
+GEFANS v3.55
+- Cleaned remaining NF-1D compiler warnings by initializing local variables used by the ordered-arc and log-scale plot paths.
+- Adjusted root build scripts so build/ contains staged source/build outputs only; scripts are no longer copied into build, and the original root script is re-executed from the staged build directory.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.55.
+
+GEFANS v3.54
+- Reorganized the source package for GitHub/publication preparation: all C sources, headers, icons, makefiles and embedded third-party source now live under source/.
+- Updated build scripts so build work is staged under build/<script-name>/, keeping the repository root and source/ tree clean during normal scripted builds.
+- Kept documentation, how-to files, change log and build scripts at the repository root.
+- Runtime VERSION metadata and package VERSION_TAG defaults updated to v3.54.
+
+GEFANS v3.53
+- Fixed the optional 3 dB Beamwidth overlay in RP RealGAIN mode: beamwidth detection now uses the relative -3 dB level from the active cut peak and no longer rejects cuts only because the absolute realized gain is low after mismatch loss.
+- The flat-cut guard remains in place for cuts with less than 3 dB total variation.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.53.
+
+GEFANS v3.52
+- Added a Radiation Pattern window RealGAIN toggle next to the polarization selector.
+- When enabled, 3D far-field and 2D polar gain displays show estimated realized gain to the current Sim Results Z0 by subtracting the mismatch loss from gain-like RP quantities.
+- RealGAIN mode updates colour scales, polar radial labels, RP marker readouts, and the RP status line. E(theta)/E(phi) field-component views remain unchanged.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.52.
+
+GEFANS v3.51
+- Simplified the Sim Results RealGAIN plot so the RealGAIN button displays only the estimated realized maximum gain trace.
+- Removed the extra MaxGAIN and mismatch-loss overlay traces from the RealGAIN plot; those quantities remain available through their own Sim Results views/calculations.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.51.
+
+GEFANS v3.50
+- Fixed v3.49 compile error by declaring calc_realized_gain() in gefans.h before xwin.c uses it when Z0 changes.
+- No RealGAIN calculation or Sim Results behaviour changes were made.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.50.
+
+GEFANS v3.49
+- Added a Sim Results NEC .out toggle for estimated realized maximum gain (RealGAIN).
+- RealGAIN is calculated as MaxGAIN minus mismatch loss to the selected Z0 using the selected V/I source impedance.
+- Z0 edits and V/I Source Sel changes update SWR, mismatch loss and RealGAIN consistently.
+- Updated Sim Results help text for RealGAIN and mismatch-loss interpretation.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.49.
+
+GEFANS v3.48
+- Reworked common NEC2-family card Help entries to be practical usage help rather than generic descriptions.
+- Expanded geometry/control/output card Help for GW, GC, GA, GH, GE, GM, GR, GS, GX, FR, EX, LD, GN, RP, NE, NH, PT, PQ, NT, TL, XQ, EN, EK, CP and GD.
+- Added concrete field descriptions and small examples where they improve usability, including a proper GC tapered-wire example using GW with RAD=0 followed by GC.
+- Kept NEC4/NEC5-specific documentation independent: no LLNL manual text was copied or adapted.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.48.
+
+GEFANS v3.47
+- Expanded and regularized NEC card Help text for common NEC2-family cards shared across NEC2/NEC4/NEC5 workflows.
+- Added a consistent Help structure for common cards: Syntax, Purpose, Fields, GEFANS behaviour, and Compatibility.
+- Kept the text as short GEFANS-written practical descriptions based on public NEC2-family knowledge and observed input/output behaviour; no LLNL NEC4/NEC5 manual text is included.
+- Added KH card help entry for NEC2-family decks where that solver-control card is used.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.47.
+
+GEFANS v3.46
+- Documentation/help pass for the recent Near Field, NF-1D, marker, legend and EX-source additions.
+- Updated Radiation Pattern window help for Far Field, 2D Polar and Near Field click markers, spherical NE/NH topology behaviour and NF controls.
+- Updated Sim Results help for NF-1D NE/NH plots, Log Y scale and NF-1D marker usage.
+- Updated main help/manual text for current legends, RP/NF markers, NF-1D diagnostics and NEC4/NEC5 EX 4 / EX 6 current-source marker display.
+- Updated EX card help text to mention current-source marker display for EX 4 / EX 6 where applicable.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.46.
+
+GEFANS v3.45
+- Added an NF-1D marker in Sim Results: left click selects the nearest NF-1D sample and right click clears the marker.
+- Added a Log toggle for NF-1D to display the Y axis on a logarithmic scale while keeping readouts in physical |E|/|H| units.
+- Kept the NF-1D implementation isolated from the existing 3D Near Field, RP, 2D Polar, markers and legends.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.45.
+
+GEFANS v3.44
+- Fixed NF-1D availability detection for spherical theta/elevation cuts that pass through a pole, where reconstructed Cartesian spherical coordinates make phi jump by 180 degrees even though the NEC data are a single 1-D angular cut.
+- NF-1D now accepts those one-shell ordered angular arcs and plots cumulative angular position in sample order, so NE/NH cases such as NE 1 1 181 1 ... are shown in Sim Results.
+- Cleaned misleading-indentation warnings in freqplot.c NF-1D collection code.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.44.
+
+GEFANS v3.43
+- Added an NF-1D diagnostic plot to the Sim Results NEC .out tab.
+- The NF-1D button is shown only when spherical 1-D near-field data is available in the loaded .out data.
+- Added NE-1D / NH-1D selection for plotting |E| [V/m] or |H| [A/m] versus theta [deg] or phi [deg], depending on which spherical angular coordinate varies.
+- The implementation is isolated from the existing 3D Near Field, 2D Polar, RP marker, current and S-parameter rendering paths.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.43.
+
+GEFANS v3.42
+- Fixed v3.41 compile failure in draw.c by adding forward declarations for shared legend helper functions before draw_currentlegend().
+- No rendering logic changes beyond the compile-order fix; current legends remain in the v3.41 long/narrow style.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.42.
+
+GEFANS v3.41
+- Updated the Print Currents and Animate Currents |I| colour legend to use the same long/narrow legend style as the Radiation Pattern window.
+- The current legend now has a taller bar and more tick labels, while preserving the existing current colour scale and current rendering logic.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.41.
+
+GEFANS v3.40
+- Added one-click radiation-pattern markers in the Radiation Pattern window, matching the near-field marker interaction: left click sets the marker and right click clears it.
+- Added marker picking/readout for 3D far-field radiation patterns and for 2D polar Gain-vs-Theta / Gain-vs-Phi plots.
+- Marker readout reports the active displayed quantity (gain or field component) together with the selected theta/phi sample coordinates.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.40.
+
+GEFANS v3.39
+- Fixed the Near Field colour legend bar for rectangular/surface and spherical NE/NH views so it is filled as one continuous solid strip instead of appearing as three separated vertical traces on Windows/GTK2.
+- Kept the v3.38 EX 4 / EX 6 current-source marker handling and did not change spherical NE/NH topology, 2D Polar, far-field legend, or near-field marker behavior.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.39.
+
+GEFANS v3.38
+- Added display support for NEC current-source EX markers with I1=4 and I1=6, used by NEC5 and NEC4 style current excitations.
+- Current-source markers reuse the existing wire/source marker placement logic, including NEC5 end selection through I4 where applicable.
+- Kept the v3.37 spherical NE/NH rendering, near-field marker/legend and 2D Polar/far-field legend behaviour unchanged.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.38.
+
+GEFANS v3.37
+- Restored a longer/narrow far-field/radiation colour legend with more tick labels.
+- Kept the v3.36 restored v3.24/v3.06 2D Polar behaviour unchanged.
+- Kept the v3.35 near-field marker/legend behaviour unchanged.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.37.
+
+GEFANS v3.36
+- Restored the radiation-pattern/2D Polar colour legend path to the v3.24 implementation.
+- Kept the v3.35 near-field marker/legend behavior unchanged: one near-field marker, left click sets it, right click clears it, and the near-field legend remains the v3.31-style longer/narrower legend.
+- Kept the corrected v3.32/v3.35 spherical NE/NH topology and full-sphere rendering unchanged.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.36.
+
+GEFANS v3.35
+- Continued from the clean v3.32 spherical NE/NH topology/fullsphere fix baseline.
+- Re-applied the v3.31-style Near Field marker/legend solution only; no spherical topology changes.
+- Near Field now uses a single marker: left click in the Radiation Pattern / Near Field window sets the marker; right click clears it.
+- Near Field marker picking again uses the Radiation Pattern window projection context, so the marker snaps near the mouse click.
+- Restored the v3.31 longer, narrow colour legends with more tick marks for both Near Field and Radiation Pattern colour legends.
+- Removed the unused nf_sph_point() helper to clear the compiler warning.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.35.
+
+GEFANS v3.32
+- Restarted cleanly from v3.24, discarding the experimental v3.25-v3.32 near-field branches.
+- Fixed spherical NE/NH topology so partial angular sectors render as open spherical patches, without artificial phi wrap, side caps, or closure surfaces.
+- Preserved true full-sphere rendering with a periodic seam only when the phi grid spans approximately 360 degrees.
+- Fixed closed-sphere surface paint order by depth-sorting spherical near-field quads before filling, so true full-sphere NE/NH shells no longer overpaint incorrectly.
+- Preserved 1-D spherical theta/phi cuts as colour-mapped curves and radial cuts as line-style near-field data where applicable.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.32.
+
+GEFANS v3.24
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.24.
+- Updated Help documentation for Geometry Quality Check to explicitly list NEC-style wire segment, radius, length/radius, junction and surface-patch area thresholds added in v3.23.
+- Help now clarifies that frequency-dependent Geometry Quality Check thresholds use only the input .nec FR maximum frequency.
+- Help now notes that several NEC2/NEC4 thin-wire EFIE warnings are conservative guidance for NEC5, where MPIE/exact-kernel formulations can relax some classic thin-wire limitations; warnings should be interpreted in solver context.
+
+GEFANS v3.23
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.23.
+- Extended Geometry Quality Check with remaining NEC-style checks: wavelength-based segment length and radius thresholds, segment length/radius threshold alignment, junction length/radius/radius-ratio checks, unequal segmentation on nearby parallel wires, surface patch area limit, and EX/LD source/load reference checks.
+- Updated Help text for the expanded Geometry Quality Check scope.
+
+GEFANS v3.22
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.22.
+- Fixed malformed Help text string literals in xwin.c introduced during Geometry Quality Check help reorganization.
+
+- Reorganized Tools -> Geometry Quality Check report into a clearer NEC-style hierarchy with summary/status at the top.
+- Grouped existing warnings/errors into critical geometry, wire connectivity, wire segmentation, junction quality, surface patch quality, wire-surface/topology, and frequency consistency sections.
+- No new geometry check logic was added in this release; this is a report readability/organization cleanup.
+
+GEFANS v3.20
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.20.
+- Added Help documentation for Tools -> Check Mesh/Segment Freq Limit and Tools -> Geometry Quality Check.
+- Help now describes the lambda/10, lambda/15 and lambda/20 fmax/fmean estimates, input-FR-only geometry frequency consistency, normal wire junction handling, safe geometry checks and heavier conservative intersection/T-junction/non-manifold checks.
+
+GEFANS v3.19
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.19.
+- Geometry Quality Check: removed stale "Next-step checks not included" text now that heavy checks are implemented.
+- Cleaned xwin.c compiler warnings in geometry heavy-check helper code.
+
+GEFANS v3.18
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.18.
+- Geometry Quality Check: added conservative heavy geometry checks for wire-wire intersections, wire-surface interior intersections, coplanar patch overlaps/crossings, wire/surface T-junctions, and non-manifold patch edges.
+- Exact wire endpoint junctions and shared patch edges remain treated as normal geometry and are not reported.
+
+GEFANS v3.17
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.17.
+- Geometry Quality Check now uses only the input .nec FR card for the frequency-limit consistency check; loaded .out frequencies are ignored there.
+- Removed coincident/duplicate endpoint reporting: exact coincident wire endpoints are normal NEC junctions and no longer produce notes or summaries.
+- Added near-miss wire endpoint warnings for endpoints that are very close but not exactly connected.
+- Kept duplicate full wire and exact collinear overlapping wire warnings.
+
+GEFANS v3.16
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.16.
+- Geometry Quality Check: removed per-wire and per-patch lambda/10/lambda/5 frequency warnings from the detailed geometry report.
+- The frequency-vs-mesh/segment comparison remains in Tools -> Check Mesh/Segment Freq Limit, where it belongs, and Geometry Quality Check now keeps only the overall FR/output max versus lambda/10 estimate summary.
+
+GEFANS v3.15
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.15.
+- Added Tools -> Geometry Quality Check with safe first-pass geometry checks.
+- Checks include zero-length wires, zero-area patches, wire segment length/radius, exact duplicate/coincident nodes, exact duplicate/overlapping wires, surface edge length versus frequency, surface aspect ratio, non-planar quads, and FR/output max frequency versus the estimated lambda/10 limit.
+- Heavy geometric checks such as wire-wire intersections, wire-surface intersections, coplanar patch overlaps, T-junction detection and non-manifold patch edges are intentionally left for the next step.
+
+GEFANS v3.14
+- Check Mesh/Segment Freq Limit now reports fmax/fmean pairs for lambda/10, lambda/15 and lambda/20. fmax is based on the maximum element length and fmean is based on the mean element length; the status/limiting estimate remains based on fmax.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.14.
+
+GEFANS v3.13
+------------
+- Added Tools -> Check Mesh/Segment Freq Limit. The new report estimates usable simulation frequency from maximum wire segment length and maximum surface edge length using lambda/10, lambda/15 and lambda/20 rules.
+- The frequency-limit report also shows mean lengths, overall limiting estimates, max FR/input frequency, max loaded output frequency, and a status warning when the requested/loaded frequency exceeds the lambda/10 estimate.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.13.
+- README/GitHub acknowledgements added for xnecview and nec2c-derived integration.
+
+GEFANS v3.12
+- 3 dB beamwidth overlay: treat full stitched Gain-vs-Theta profiles as periodic so Z-axis/pole-centered lobes are measured correctly.
+- 3 dB beamwidth overlay: suppress beamwidth on flat cuts whose total variation is below 3 dB while retaining the low-gain guard.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.12.
+
+GEFANS v3.11
+- Removed unused 3dB beamwidth helper code left over from earlier RP overlay implementations.
+- Fixed draw.c -Wall warnings for unused variable/function declarations.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.11.
+
+GEFANS v3.10
+- Refined the 2D Polar 3 dB Beamwidth overlay so all beamwidth arcs use the same radius from the plot center.
+- Suppressed 3 dB Beamwidth annotation when the active 2D polar cut peak is below -5 dBi; the plot reports "3dB Beamwidth doesn't exist" instead.
+- Kept dark burgundy beamwidth marker lines/arcs and blue labels from v3.09.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.10.
+
+GEFANS v3.09
+- Refined 2D Polar 3 dB Beamwidth overlay: removed duplicate arcs on periodic Gain-vs-Phi cuts, using contiguous above-threshold lobe intervals instead of adjacent equal-maximum samples.
+- Changed beamwidth marker lines/arcs to dark burgundy and beamwidth labels/messages to blue.
+- Moved beamwidth labels away from marker arcs.
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.09.
+
+GEFANS v3.08
+- Removed 3dB_Theta_Beamwidth / 3dB_Phi_Beamwidth from the bottom RP status line.
+- Added a 2D Polar "3d Beamwidth" checkbox next to the Phi/Theta cut slider. When enabled, the active 2D polar cut draws red 3 dB beamwidth markers and labels directly on the plot. If no 3 dB crossings exist, the plot reports "3dB Beamwidth doesn't exist".
+- Runtime VERSION metadata and MSYS2 package VERSION_TAG defaults updated to v3.08.
+
+GEFANS v3.07
+
+- Changed default RP vgain floor from -25 dB to -35 dB.
+- Removed duplicate Phi/Theta cut text from the lower-left corner of 2D Polar plots.
+- Added 3dB_Theta_Beamwidth and 3dB_Phi_Beamwidth to the bottom RP status line for 3D and 2D Polar plots. Multiple equal-maximum lobes are separated with '|'.
+- Updated MSYS2 package VERSION_TAG defaults to v3.07.
+
+GEFANS v3.06
+- 2D Polar plots no longer draw the NEC ground-plane/ground-screen helper overlay.
+- This removes the faint ground rectangle/pattern from Gain vs Theta and Gain vs Phi.
+- Runtime VERSION metadata updated to v3.06.
+
+GEFANS v3.05
+================
+
+- Fixed 2D Polar -> Gain vs Phi display for RP grids that store elevation as
+  negative theta values (-90..0): the plotted azimuth is now shifted by 180
+  degrees when the UI theta cut is mapped to the stored negative-theta row.
+  This keeps +Y-directed patterns at phi=90 instead of phi=270.
+- Kept the v3.04 Gain vs Theta fix unchanged.
+- Runtime VERSION metadata updated to v3.05.
+
+GEFANS v3.04
+- Fixed 2D Polar Gain vs Theta for RP datasets that use negative theta/elevation
+  ranges (e.g. -90..0).  The vertical-plane cut now combines phi=cut with
+  phi=cut+180 instead of mirroring a single phi, matching 4nec2 for designs
+  such as 3YAGI20 whose main lobe is along the Y axis.
+- Kept v3.01 Gain vs Theta vertical-plane behavior for full theta grids and
+  kept v3.03 Gain vs Phi azimuth display convention.
+- Runtime VERSION metadata updated to v3.04.
+
+GEFANS v3.03
+- Started from v3.01; v3.02 is intentionally ignored.
+- 2D Polar Gain vs Theta behavior kept as in v3.01.
+- Fixed 2D Polar Gain vs Phi display convention: phi=0 on +X/right, phi increases counter-clockwise, and outer labels show 0..360 degrees.
+- Runtime VERSION metadata updated to v3.03.
+
+GEFANS v3.01
+
+- Fixed Radiation Pattern -> 2D Polar -> theta cut for full NEC RP grids.
+  For vertical cuts, the plot now combines phi=cut with phi=cut+180 instead
+  of mirroring the same phi data, matching 4nec2 for front/back asymmetric
+  patterns such as LP12.nec.
+
+GEFANS v3.00
+- Fixed Edit -> Edit NEC file -> Add insertion so the generated NEC card is inserted exactly on the next line after the cursor line, without leaving an extra blank spacer line.
+- The fix is limited to the NEC editor card-builder Add path; Tag/Seg/Elem, numbering, Print Currents, importers, solvers, fonts and packaging logic are otherwise unchanged.
+- Runtime VERSION metadata updated to v3.00.
+
+GEFANS v2.98
+- Edit NEC file card-builder Add now inserts after the cursor line without leaving an extra blank spacer line.
+- Removed unused editor helper that caused a compile warning.
+
+- Edit -> Edit NEC file card builder: Add now inserts the generated card on the line immediately after the current text cursor line, instead of appending at the end of the geometry/control section.
+- NEC2/NEC4/NEC5 UI consistency: keep the v2.96 Tag/Segment/Element display logic available for all geometry/current views. Show Mesh/Wire Info shows Element/Tag/Segment for wires and Element/Tag for patches; Print Currents reports the same information in the table prompt only, without adding extra labels to the structure drawing.
+
+GEFANS v2.96
+- NEC5 Show Mesh/Wire Info now reports the wire tag-local segment number in the dialog and draws an S<number> label next to the selected wire segment, together with E<number> and T<number>.
+- NEC5 Show Mesh/Wire Info patch dialogs now include the patch tag, and selected patch overlays show both E<number> and T<number>.
+- Structure overlay text for selected Tag/Segment/Element labels now uses the normal readable label color (black on light background, white on dark background), avoiding the hard-to-read colored tag label.
+- Print Currents selected-element prompt now includes Tag/Segment/Element information for wires and Tag/Element information for patches; no extra Tag/Segment/Element text is drawn on the structure in Print Currents mode.
+
+GEFANS v2.91
+- Print Currents patch-current units now follow the parsed solver output: NEC2/NEC4 surface patch currents are labelled A/m, while NEC5 surface patch currents are labelled A/m^2.
+- No change to numeric current parsing or drawing logic.
+
+GEFANS v2.91
+- Fixed NEC-2/NEC-4 one-line SURFACE PATCH CURRENTS parsing for patch-current table output.
+  The parser now recognizes the no-tag format:
+    patch x y z tan1_mag tan1_phase tan2_mag tan2_phase Jx_re Jx_im Jy_re Jy_im Jz_re Jz_im
+  before trying the NEC-5 MAG/PHASE format, so Print Currents uses the correct Jx/Jy/Jz values for NEC-2 patch output.
+
+GEFANS v2.91
+- Print Currents for surface patches now reports the raw surface-current-density phasor sum Jx+Jy+Jz (A/m) and also shows |Jvec|. The previous table showed the internal equivalent-segment current used for drawing/animation.
+
+GEFANS v2.91
+- Updated the embedded internal nec2c solver from the corrected nec2c patch for the geometry parser datagn() SC-continuation bug.
+- The fix preserves the SC patch-continuation state for consecutive SC cards instead of resetting it after SP/SC patch geometry, avoiding false PATCH DATA ERROR failures in internal NEC2 patch models.
+- No changes to Gmsh/NEC5 import, Windows drawing fixes, Save As, or packaging logic other than version tags.
+
+GEFANS v2.86
+- Added File -> Save As... for NEC designs. It saves the current .nec under a new name and, when an associated .nl mesh exists, copies it to the new base name and updates the NL card in the saved .nec file.
+- After Save As, the newly saved design is loaded into the current GEFANS session.
+- Runtime VERSION metadata and package script version tags updated to v2.86.
+
+GEFANS v2.84
+- Added Help documentation note for Simulation -> Currents -> Print Currents patch selection: the printed current may update even when the red visual outline requires clicking close to the patch centre; use Show Element Current for exact element-id entry when needed.
+- No geometry/import/simulation/redraw logic changes from v2.83.
+
+GEFANS v2.83
+- Fixed NEC-4 surface patch current parsing. NEC-4 prints SURFACE PATCH CURRENTS as a two-line record per patch, while the previous parser treated the MAG/PHASE labels as a NEC5-style one-line table and failed to load patch currents.
+- Based on v2.82; no importer, solver, Windows redraw, or Windows font behavior changes.
+
+GEFANS v2.82
+
+- Windows/GTK2 currents view: disabled the transient mouse-motion phase indicator overlay in SPcurrents mode.
+  This removes the stale short line near the top-left legend area while keeping the v2.81 behavior that prevents the structure view from disappearing.
+- Based on v2.81; discard experimental redraw-pulse/deferred branches v2.78-v2.80.
+- Runtime VERSION metadata updated to v2.82.
+
+GEFANS v2.77
+================
+
+- Windows-only plot overlay font size adjustment: increased the Win32 Pango overlay font triplet from 5/6/7 to 7/8/9 points, matching the user-selected Windows plot legend/status size.
+- Fixed Windows/MSYS2/MXE package version tags and generated package folder/archive defaults that were still using v2.75 in v2.76.
+- Importer and NEC5/Gmsh logic unchanged from v2.75.
+
+GEFANS v2.76
+
+- Windows-only plot overlay font cleanup: on _WIN32, 3D/RP/current/near-field drawing-window text now uses compact Pango fonts and a Linux-like drawing font metric, reducing oversized legends/status/axis labels without changing GTK widget/menu fonts.
+- Based on v2.75; importer and NEC5/Gmsh logic unchanged.
+
+GEFANS v2.75
+================
+
+- Updated the main-window Help text for File -> Import -> MSH to NEC5 with the current NEC5 NL quad-mesh limitation: quad meshes can be faster and useful for port impedances/reflective surfaces, but triangular meshes should be used when reliable surface current distribution is required.
+- Added openblas_openmp_how_to_lnx.txt to the source package with the Rocky/RHEL Linux OpenBLAS-OpenMP manual override build notes.
+- Runtime VERSION metadata updated to v2.75.
+
+GEFANS v2.74
+- Based on v2.73.
+- Gmsh .msh -> NEC5 import: quads are still preserved by default, but junction splitting now also detects surface vertices that are geometrically coincident with imported Gmsh line/wire nodes. This handles transfinite/recombined square meshes where Gmsh duplicates the embedded feed point tag for the surface mesh.
+- NL card remains written before imported GW cards in generated .nec stubs.
+- Runtime VERSION metadata updated to v2.74.
+
+GEFANS v2.74
+------------
+- Based on v2.70 (discarding the v2.71 degenerate-quad experiment and v2.72 global quad-split workaround).
+- Gmsh .msh -> NEC5 import: preserve ordinary Gmsh quad elements as NEC5 NL rectangles.
+- Only quads that touch imported Gmsh line/wire nodes are split into two triangular NL elements, so NEC5 wire-to-surface junctions use triangular patches at the connection.
+- Generated .nec stubs now write the NL card before imported GW wire cards; this ordering is required for robust NEC5 NL+wire junction simulations.
+- Runtime VERSION metadata updated to v2.74.
+
+GEFANS v2.70
+================
+
+- Added Gmsh embedded straight-line import for the `.msh` -> NEC5 converter.
+- Gmsh type 1 two-node line elements are now converted to NEC `GW` wire cards
+  in the generated `.nec` file, while type 2/type 3/type 16 surface elements
+  continue to be written to the NEC5 `.nl` file.
+- Connected line elements belonging to the same Gmsh physical/geometrical curve
+  are collapsed into one straight `GW` wire with the corresponding number of
+  segments. This supports the intended feed/source-wire workflow on embedded
+  lines constrained to the surface mesh.
+- Added `-wire_radius <r>` option to `gmsh2nec5`; default wire radius is 1e-4
+  in output coordinate units and can be edited in the generated `.nec`.
+- Verified with `test_triangle.msh` and `test_quad.msh`: both produce one
+  imported GW wire from the embedded line plus triangle/quad NL surfaces.
+- Runtime VERSION metadata updated to v2.70.
+
+GEFANS v2.68
+================
+
+- Added MSYS2/MINGW64 portable themed package scripts:
+  build_windows_msys2_mingw64_themed_pkg.sh and
+  build_windows_msys2_mingw64_static_themed_pkg.sh.
+- The new MINGW64 themed scripts mirror the UCRT64 themed package approach:
+  they start from the normal MINGW64 shared/static-ish packages and then bundle
+  GTK2 runtime/theme data under gtk-runtime/mingw64 with relative-path launchers.
+- Added MINGW64 themed launchers that do not require C:\msys64 on the target PC:
+  run_gefans_mingw64_portable_theme_hidden.vbs,
+  run_gefans_mingw64_portable_theme.bat and
+  run_gefans_mingw64_portable_theme_console.bat.
+- Kept the normal MINGW64 shared/static-ish scripts available for non-themed
+  packages, and kept UCRT64/MXE/Linux build paths unchanged.
+- Runtime VERSION metadata updated to v2.68.
+
+GEFANS v2.67
+------------
+- Added build_windows_msys2_ucrt64_themed_pkg.sh for a portable themed UCRT64
+  package that bundles GTK2 theme/runtime data under gtk-runtime/ucrt64 so the
+  nicer UCRT64 GTK2 look can be preserved on Windows systems without MSYS2.
+- Added relative UCRT64 themed launchers and README_PORTABLE_THEMED.txt in the
+  generated package.
+- Clarified that MSYS2 static-ish packaging is not a full static GTK2 build; GTK2
+  and its stack remain DLL-based.
+
+GEFANS v2.66
+------------
+- Changed the MSYS2 hybrid-static package scripts so they no longer copy the
+  complete MSYS2 runtime DLL directory.  Static-ish packages now copy only the
+  DLLs reported by `ldd` after the static-link attempt, while shared packages
+  keep the full robust DLL-copy policy.
+- The static-ish package reports now clearly show whether OpenBLAS/libpng/zlib
+  were linked from real static archives or fell back to dynamic DLL imports.
+- Kept GTK2/GLib/Pango/Cairo shared, as expected for MSYS2 static-ish builds;
+  use MXE for the closest fully-static Windows package.
+- Made `icon.xpm` inclusion conditional on `GEFANS_DISABLE_XPM_WINDOW_ICON`,
+  removing the UCRT64 unused `icon_xpm` warning while preserving the normal icon
+  path for MINGW64/MXE/Linux.
+
+GEFANS v2.64
+------------
+- Reworked the MSYS2 hybrid-static package scripts so they always produce clear
+  build/package output and a runnable package folder.
+- build_windows_msys2_static_pkg.sh remains the MINGW64 static-ish script, but
+  now auto-forwards to build_windows_msys2_ucrt64_static_pkg.sh when launched
+  from an MSYS2 UCRT64 shell.  This avoids the confusing "nothing happened" case.
+- build_windows_msys2_ucrt64_static_pkg.sh now mirrors the robust DLL-copy policy
+  of the UCRT64 shared package while still attempting static OpenBLAS/libpng/zlib
+  linking when the required MSYS2 static archives are available.
+- UCRT64 static/shared packages include the themed UCRT64 launchers:
+  run_gefans_ucrt64_msys2_theme.bat and run_gefans_ucrt64_msys2_theme_hidden.vbs.
+- MINGW64 behavior is preserved for normal MINGW64 builds.
+- Runtime VERSION metadata updated to v2.64.
+
+GEFANS v2.62
+- Strengthened the MSYS2/UCRT64 shared package script so the generated package is verified to contain the GTK2/Glib/GdkPixbuf runtime DLLs required to run gefans.exe outside the UCRT64 shell.
+- Kept the existing MSYS2/MINGW64 build/package path unchanged except for version metadata.
+- Added clearer package notes: run the generated GEFANS_v2.62_msys2_ucrt64_shared_win64_pkg folder, not only the source directory with gefans.exe.
+- Updated runtime VERSION metadata to v2.62.
+
+GEFANS v2.61
+
+- Added MSYS2/UCRT64 shared build/package support via build_windows_msys2_ucrt64_shared_pkg.sh.
+- Updated Makefile.msys2 so the same MSYS2 makefile can be used from either MINGW64 or UCRT64.
+- For UCRT64 only, define GEFANS_DISABLE_XPM_WINDOW_ICON to avoid the GTK2/GdkPixbuf XPM window-icon crash seen at startup; MINGW64, MXE and Linux keep the normal icon path.
+- Kept the existing MINGW64 package/build route unchanged.
+- Updated runtime VERSION metadata to v2.61.
+
+GEFANS v2.60
+
+- Continued from the clean v2.59 baseline; Intel MKL experiment packages v2.60-v2.62 remain discarded.
+- Renamed the native Linux OpenBLAS build helper to build_linux_openblas_threads.sh.
+- Added build_linux_openblas_openmp.sh for Linux OpenMP OpenBLAS builds.
+- Reworked README, README_MSYS2_PACKAGE.txt and WINDOWS_BUILD_NOTES.txt, and added README_MXE_PACKAGE.txt.
+- Removed the obsolete nearfield_dipole_spherical_test.nec file and the tests/ directory from the source package.
+- Updated runtime VERSION metadata to v2.60.
+
+GEFANS v2.59
+------------
+- Added build_windows_mxe_static_openmp.sh for the MXE static OpenBLAS/OpenMP experiment.
+- The new script builds GEFANS against a separate MXE OpenMP tree, defaulting to /opt/mxe_openmp, and links OpenBLAS by absolute archive path to avoid accidentally using the pthread OpenBLAS from /opt/mxe.
+- The script verifies that the selected OpenBLAS pkg-config file reports USE_OPENMP=1 and writes a static_dependency_report.txt with OpenMP/OpenBLAS link details.
+- Updated runtime VERSION metadata to v2.59.
+
+GEFANS v2.58
+
+- Fixed the MSYS2 hybrid-static OpenBLAS link path when the static MSYS2 OpenBLAS archive was built with OpenMP support.
+- build_windows_msys2_static_pkg.sh now detects the MinGW GCC OpenMP runtime (libgomp.a) and links it together with static libopenblas.a when available.
+- If libgomp.a is missing, the script falls back to dynamic OpenBLAS instead of failing with unresolved omp_* symbols.
+- No runtime behavior changes from v2.57.
+- Updated runtime VERSION metadata to v2.58.
+
+GEFANS v2.57
+------------
+- Improved MSYS2 hybrid-static package script: detects whether the Fortran runtime needed by static OpenBLAS is installed.
+- If static OpenBLAS cannot be linked safely, the script falls back to dynamic OpenBLAS instead of failing with -lgfortran errors.
+- No runtime behavior changes versus v2.56.
+
+GEFANS v2.57
+- Cleaned redundant Windows build wrapper scripts from the source root.
+- Renamed the MSYS2 dynamic package script to build_windows_msys2_shared_pkg.sh.
+- Added build_windows_msys2_static_pkg.sh for a best-effort MSYS2 hybrid/static package: OpenBLAS/libpng/zlib are linked statically when available, while GTK2/GLib/Pango/Cairo remain shared DLLs.
+- Added MSYS2 makefile support for overriding PNG_LIBS and extra link flags from package scripts.
+- Updated runtime VERSION metadata to v2.57.
+
+GEFANS v2.55
+-----------
+- Added build_windows_msys2_pkg.sh to build and package the faster MSYS2/MINGW64 dynamic Windows build.
+- The package script creates a portable folder/zip/tgz containing gefans.exe, MSYS2 runtime DLLs including OpenBLAS, and launchers.
+- Updated MSYS2 packaging defaults/names to v2.55.
+- Updated runtime VERSION metadata to v2.55.
+
+GEFANS v2.54
+- Fixed Makefile.msys2 so MSYS2/MINGW64 builds include and link the embedded internal NEC2C objects.
+- Added MSYS2 OpenBLAS/LAPACK build switches matching the MXE makefile: INTERNAL_NEC2_LAPACK=yes/no and OPENBLAS_LIBS.
+- Updated runtime VERSION metadata to v2.54.
+
+GEFANS v2.53
+- Expanded the Sim Results/S-parameter curve palette to 24 dedicated bright plotting colours.
+- Multiple curves no longer reuse the old small geometry-colour palette after only a few traces.
+- Single-curve plots remain red as before.
+- Updated runtime VERSION metadata to v2.53.
+
+GEFANS v2.52
+- Fixed Linux internal NEC2 S-parameter launcher self-path handling.
+- The SnP helper now resolves the real gefans executable via /proc/self/exe on Linux instead of using shifted argv[0].
+- This fixes internal NEC2 S-parameter runs where the helper tried to execute --gefans-snp-helper.
+- Windows behavior from v2.51 is unchanged.
+- Updated runtime VERSION metadata to v2.52.
+
+GEFANS v2.51
+
+- Fixed first-run/default internal NEC2 behavior when solvers.init is missing.
+- If Use internal NEC2 solver is checked and no solvers.init exists, the Simulation tab remains usable and NEC2 stays enabled via the embedded solver.
+- External NEC4/NEC5/Server solvers still require solvers.init entries as before.
+
+
+- Default Solvers tab state now enables "Use internal NEC2 solver" when no saved solvers.init overrides it.
+- Default Internal NEC2 MT threads is now 1. Saved solvers.init values still override the defaults.
+- Updated runtime VERSION metadata to v2.51.
+
+GEFANS v2.49
+- Cleaned the Windows build warning in parallel.c: split the Internal NEC2 thread clamp into separate if statements.
+- No behavior changes relative to v2.48.
+- Updated runtime VERSION metadata to v2.49.
+
+GEFANS v2.48
+- Internal NEC2 Multithread + Parallel now uses the LAPACK/OpenBLAS ZGETRF/ZGETRS helper with the user-selected Internal NEC2 MT thread count per split job.
+- Internal NEC2 S-parameter extraction now respects Multithread mode: non-parallel uses --gefans-nec2c-helper-lapack, and parallel S-parameter extraction uses internal_nec2_lapack=N split jobs.
+- The user-selected Internal NEC2 MT thread count is exported through OPENBLAS_NUM_THREADS, GOTO_NUM_THREADS, OMP_NUM_THREADS, and GEFANS_INTERNAL_NEC2_THREADS for the SnP and parallel helper child processes.
+- Updated runtime VERSION metadata to v2.49.
+
+GEFANS v2.47
+- Fixed Windows internal NEC2 S-parameter marker execution: NEC_SnP_extract now resolves the real gefans.exe path with GetModuleFileNameA instead of using the shifted helper argv[0] ("--gefans-snp-helper").
+- This fixes CreateProcessA error=2 for internal NEC2 S-parameter runs and internal NEC2 parallel S-parameter runs on Windows.
+- No changes to solver numerics, layouts, geometry, rotation, or plotting.
+
+GEFANS v2.46
+- Internal NEC2 Windows parallel/S-parameter launch: replaced nested command quoting with explicit SnP helper markers and parallel internal_nec2 marker.
+- Keeps v2.44 thread control and stable internal NEC2 mode policy.
+
+GEFANS v2.45
+- Rebased from v2.44 internal NEC2 thread-control build.
+- Fixed Windows internal NEC2 S-parameter execution by passing the embedded NEC2 helper as an explicit solver command instead of a special marker.
+- Fixed Windows internal NEC2 frequency-parallel command construction to use nec_exe_cmd with the embedded helper.
+- Enabled Internal NEC2 Multithread + Parallel selection on Linux; parallel split jobs still use the stable built-in factr/factrs helper.
+- Kept Internal NEC2 Multithread non-parallel on the OpenBLAS/LAPACK ZGETRF/ZGETRS path with user-selected thread count.
+
+GEFANS v2.44
+- Rebased from v2.43 stable internal NEC2 modes.
+- Added Solvers tab control for Internal NEC2 Multithread OpenBLAS thread count.
+- Saved/loaded the thread count through solvers.init as internal_nec2_threads.
+- Internal NEC2 S-parameter extraction now uses the stable built-in factr/factrs helper path for reliability.
+- Kept Sequential/Parallel internal NEC2 on built-in factr/factrs and Multithread NEC .out on LAPACK/OpenBLAS.
+- Updated runtime VERSION metadata to v2.44.
+
+GEFANS v2.43
+- Cleaned internal NEC2 strncpy warning in geometry/input card mnemonic parsing.
+- No behavioral change from v2.42 internal NEC2 stable modes.
+- Updated runtime VERSION metadata to v2.43.
+
+GEFANS v2.42
+-----------
+- Reworked internal NEC2 mode selection for stability.
+- Internal NEC2 Sequential and frequency-Parallel now use the original built-in NEC2C factr/factrs matrix factor/solve path, even when GEFANS is linked with OpenBLAS.
+- Internal NEC2 Multithread uses the explicit LAPACK/OpenBLAS helper path with ZGETRF/ZGETRS.
+- On Linux, Internal NEC2 Multithread disables Parallel mode to avoid OpenBLAS/process-parallel crashes.
+- Added --gefans-nec2c-helper-lapack for the explicit LAPACK internal NEC2 path.
+- Updated runtime VERSION metadata to v2.42.
+
+GEFANS v2.41
+Changes in v2.41:
+- Fixed internal NEC2 parallel runs by forcing each split-frequency child process to one OpenBLAS/OpenMP thread.
+- Prevents nested process-level parallelism plus BLAS multithreading from stalling/hanging on Linux.
+- S-parameter non-parallel internal NEC2 behavior remains unchanged.
+- Updated runtime VERSION metadata to v2.41.
+
+GEFANS v2.40
+Changes in v2.40:
+- Internal NEC2 OpenBLAS/LAPACK is enabled by default in the Linux/MXE Makefiles for this development package.
+- Sequential internal NEC2 now explicitly forces OpenBLAS/GOTO/OMP thread counts to 1.
+- Multithread internal NEC2 now explicitly sets OpenBLAS/GOTO/OMP thread counts to the host CPU count instead of inheriting a possible OPENBLAS_NUM_THREADS=1 environment.
+- Internal NEC2 can now be used by the embedded S-parameter helper.
+- Internal NEC2 can now be used by the embedded parallel helper through a new nec_exe_cmd= command-mode path.
+- The Simulation tab no longer disables Parallel or S-parameter modes when internal NEC2 is selected.
+- Updated runtime VERSION metadata to v2.40.
+
+GEFANS v2.39
+Changes in v2.39:
+- Added Linux helper build script build_linux_openblas.sh for embedded internal NEC2 OpenBLAS/LAPACK support.
+- The normal Linux Makefile remains serial-only by default; build with INTERNAL_NEC2_LAPACK=yes or run build_linux_openblas.sh to enable the Multithread radio for internal NEC2.
+- No changes to the internal NEC2 numerical path or GUI selection logic from v2.38.
+- Updated runtime VERSION metadata to v2.39.
+
+GEFANS v2.38
+- Added optional internal NEC2 LAPACK/OpenBLAS build path.
+- Internal NEC2 now allows Sequential/Multithread selection when built with LAPACK.
+- Windows/MXE static build script enables internal NEC2 OpenBLAS by default.
+
+GEFANS v2.38
+Changes in v2.38:
+- Internal NEC2 checkbox no longer forces the NEC2 solver selection.
+- When internal NEC2 is enabled, users can still choose NEC4, NEC5, or Server solvers; the embedded solver is used only when NEC2 is selected.
+- Cleaned up misleading-indentation warnings in the internal NEC2 command path.
+- Internal serial NEC2 behavior is unchanged from v2.35; numeric output differences remain limited to timing lines.
+- Updated runtime VERSION metadata to v2.38.
+
+GEFANS v2.35
+Changes in v2.35:
+- Added first serial embedded NEC2 integration based on the patched nec2c source.
+- Added CLI helper: gefans --gefans-nec2c-helper <input.nec> <output.out>.
+- Added Solvers tab checkbox: Use internal NEC2 solver.
+- When enabled, NEC2 external solver fields are disabled and GEFANS uses the embedded serial NEC2 helper for NEC .out runs.
+- Saved the internal NEC2 option in solvers.init as use_internal_nec2=0/1.
+- This first pass is intentionally serial-only; LAPACK/OpenBLAS/multithread internal NEC2 remains a later step.
+- Updated runtime VERSION metadata to v2.35.
+
+GEFANS v2.34
+Changes in v2.34:
+- Made the simulation progress bar monotonic during a run, so a final poll cannot jump back to 0/N just before completion.
+- Kept the final successful state at 100%.
+- Kept simulation timing log, layouts, rotation, geometry and CRLF export behaviour unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.34.
+
+GEFANS v2.33
+Changes in v2.33:
+- Windows-generated NEC decks now use CRLF line endings for better 4nec2/Windows-tool compatibility.
+- The Edit NEC file Save path now normalizes saved text to CRLF on Windows without using GLib atomic replace.
+- STL/MSH to NEC5 .nec stub exports use text-mode output on Windows; .NL mesh data files are unchanged.
+- Kept Linux text output behavior unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.33.
+
+GEFANS v2.32
+Changes in v2.32:
+- Expanded the main Help -> Import documentation for STL to NEC5 and MSH to NEC5 converter options: eps, no_orient, no_checks and stats.
+- Expanded the main Help -> Import documentation for MSH/STL to WireGrid options: Distance tol and Manual wire r.
+- Kept converter behaviour, Sim Results layout, rotation, geometry and simulation log handling unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.32.
+
+GEFANS v2.31
+Changes in v2.31:
+- Simulation log now prints total elapsed wall-clock time at the end of normal and parametric runs, formatted as "Simulation Time: HH:MM:SS".
+- Kept the v2.30 Sim Results layout/alignment behavior unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.31.
+
+- When no Smith chart is displayed and exactly two X-Y plots are open, both tabs now use the same plot geometry, marker/readout strip, and label placement logic.
+- Preserved the approved v2.24/v2.29 3-panel Smith + two X-Y layout unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.31.
+
+GEFANS v2.29
+Changes in v2.29:
+- S-parameter tab now shows the Smith chart only when at least one selected trace is a reflection parameter Sii.
+- When all selected S-parameters are transmission/coupling terms Sij (i!=j), the Smith chart is hidden and the magnitude/phase plots expand vertically.
+- In mixed selections, the Smith chart shows only the selected Sii traces while magnitude/phase show all selected traces.
+- Updated runtime VERSION metadata and package/build-note names to v2.29.
+
+GEFANS v2.28
+Changes in v2.28:
+- Cleaned unused local slot variables introduced by the v2.27 single-curve colour update.
+- Removes -Wunused-variable / -Wunused-but-set-variable warnings in freqplot.c.
+- No intended rendering/layout/rotation behaviour changes relative to v2.27.
+- Updated runtime VERSION metadata and package/build-note names to v2.28.
+
+GEFANS v2.26
+Changes in v2.26:
+- Fixed Sim Results X-Y plot Y-axis tick labels and Y-axis titles to use the high-contrast axis/text colour instead of per-curve colours.
+- Kept marker swatches matched to the actual plotted curve colours.
+- Kept the existing Sim Results layout unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.26.
+
+
+GEFANS v2.24
+Changes in v2.24:
+- Adjusted the shared Smith + two X-Y Sim Results layout to match the preferred .out GAIN+SWR view: smaller Smith chart and larger X-Y plots.
+- Applied the same 3-panel layout to the S-parameter tab.
+- Aligned the S-parameter Smith chart title/readout placement with the NEC .out Smith layout.
+- Updated runtime VERSION metadata and package/build-note names to v2.24.
+
+GEFANS v2.22
+Changes in v2.22:
+- Fixed NEC .out Sim Results 3-panel layout so any selection with Smith + exactly two X-Y plots uses the same Smith/X-Y sizes and marker-readout alignment as the preferred GAIN/SWR layout.
+- Kept the v2.21 S-parameter alignment/settings.ini work unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v2.22.
+
+GEFANS v2.21
+Changes in v2.21:
+- Aligned the S-parameter tab 3-panel layout with the NEC .out tab: Smith chart, two X-Y plots, right-side marker/readout strip, and label placement now use the same protected geometry.
+- Added Settings -> Settings File -> Save settings.ini.  If settings.ini exists next to the GEFANS executable, it is loaded automatically at startup; otherwise the built-in defaults are used.
+- settings.ini stores background, extended menu, rotation mode, front-peel zoom, mouse-wheel zoom speed, Sim Results font scale, Windows large-model fast-rotate threshold, and the main/Sim/RP window sizes.
+- Continued v2.x versioning from v2.21; next release should be v2.22.
+- Updated runtime VERSION metadata and package/build-note names to v2.21.
+
+GEFANS v2.1
+Changes in v2.1:
+- Sim Results marker readout strip now reserves fixed right-side space instead of letting plots expand into it.
+- Windows Sim Results drawing area now has an explicit size request/resize so the initial window opens wider reliably.
+- Marker labels are shortened case-insensitively, so `max F/B [dB]` readouts use `max F/B` and leave room for values.
+- Continued v2.x versioning.
+
+GEFANS v2.0
+Changes in v2.0:
+- Started the new v2.x version series; future packages should continue as v2.1, v2.2, etc.
+- Increased the default Sim Results window width from 1.82*ini_winsize to 1.95*ini_winsize so marker/readout values have several more character widths on the right side.
+- Kept the v1.100 F/B-ratio change: the separate F/B plot shows max F/B only, not viewer F/B.
+- No changes to rotation, flicker fixes, geometry parsing, source arrows, S-parameter logic, or RP math.
+
+GEFANS v1.99
+Changes in v1.99:
+- Wire EX source cones now point strictly from the wire first endpoint toward its second endpoint.
+- Removed F/B ratio from the Gain and MaxGAIN plots so invalid/undefined values do not distort gain diagrams.
+- Added a separate Sim Results NEC .out toggle button: F/B ratio.
+- Kept v1.98 optional free 3D trackball rotation and v1.97 Windows flicker fixes.
+- Added Settings -> Rotation option: Free 3D trackball rotation (classic v1.79 style).
+- Default rotation remains the stable NEC5GI-style mode from v1.83/v1.84.
+- Free 3D trackball mode affects default left-drag rotation only; Shift/Ctrl constrained rotations are unchanged.
+- Kept v1.97 Windows structure rotate flicker fix and all v1.96 SY/2D Polar fixes.
+- Updated runtime VERSION metadata and package/build-note names to v1.99.
+
+GEFANS v1.97
+Changes in v1.97:
+- Fixed Win32/GTK2 main-structure rotate flicker caused by partial-frame blits from interrupted draw_all(1) redraws.
+- Main structure frames on Windows are now completed into the offscreen back buffer before blitting to the visible drawing area.
+- Kept the v1.96 SY spacing and 2D Polar slider redraw fixes.
+- Did not change rotation math, geometry parsing, RP rendering math, or occlusion behavior.
+- Updated runtime VERSION metadata and package/build-note names to v1.97.
+
+GEFANS v1.97
+Changes in v1.97:
+- Reduced 2D Polar slider flicker in the Radiation Pattern window by coalescing slider redraws through the existing offscreen RP redraw path and avoiding direct queue_draw() from the slider callback.
+- Kept the v1.95 SY/PA spacing parser update and the structure-window flicker fix for 2D Polar sliders.
+- Updated runtime VERSION metadata and package/build-note names to v1.97.
+- Extended PA/SY parameter parsing for 4nec2-style definitions with spaces around '=' and comma-separated definitions on the same PA/SY line.
+- Fixed 2D Polar theta/phi slider redraw so it invalidates only the RP drawing area, avoiding main structure flicker during slider movement.
+- Updated runtime VERSION metadata and package/build-note names to v1.97.
+
+GEFANS v1.94
+Changes in v1.94:
+- Added a dedicated expose handler for the Radiation Pattern drawing area so GTK2/Win32 menu expose/clear events restore the RP backing pixmap immediately.
+- Queue a redraw of the RP drawing area after switching 3D Plots / 2D Polar modes.
+- Kept v1.93 stale network-marker reset and v1.92 main-window back-buffer path unchanged.
+- Did not change rotation, geometry parsing, RP rendering math, or Sim Results.
+- Updated runtime VERSION metadata to v1.94.
+
+GEFANS v1.94
+Changes in v1.94:
+- Fixed stale NT/TL network/transmission-line markers remaining after File -> Open or Reload of a different NEC deck.
+- The geometry reload reset path now clears numnetws together with wires, surfaces, EX and LD markers, so old control-card connection lines cannot leak into the next model.
+- No changes to rotation, RP rendering, or v1.92 main-window back-buffer behavior.
+- Main structure window now completes each frame with an explicit offscreen back-buffer blit instead of set_back_pixmap()+clear, reducing GTK2/Win32 flicker during rotation.
+- Added main drawing-area expose handler to restore damaged regions directly from the existing backing pixmap.
+- Did not change rotation math or RP rendering path.
+- Restored missing wire-occlusion interval helper functions after v1.90 cleanup; fixes implicit declaration warnings and link errors.
+
+- Removed the obsolete unused draw_wire_with_marker_gaps() helper left after the v1.89 LD-marker wire-continuity fix.
+- This clears the -Wunused-function warning in draw.c without changing the v1.89 rendering behavior.
+- Updated runtime VERSION metadata to v1.94.
+
+GEFANS v1.89
+-----------
+- Removed the LD-marker wire gap from the opaque/clipped wire renderer.
+  Visible wire sub-segments now continue up to/under the load marker while
+  hidden portions remain clipped by opaque SC/SP/NL surfaces.
+- No Draw Wires On Top mode.
+- Rotation behavior from v1.83/v1.84 unchanged.
+- Updated runtime VERSION metadata to v1.89.
+
+GEFANS v1.88
+
+- Reworked opaque surface wire clipping: geometry wires are now clipped into visible sub-segments instead of being shown/hidden as a whole wire.
+- LD markers remain visible as control-card annotations, but they no longer redraw hidden wire stubs.
+- No changes to the NEC5GI-like rotation behavior.
+- Updated runtime VERSION metadata to v1.88.
+
+GEFANS v1.87
+------------
+- Fixed opaque filled-surface display for internal geometry wires.  Geometry-card wires that are hidden behind SC/SP/NL opaque surfaces are no longer redrawn on top.
+- Kept EX/LD control-card markers visible, but LD no longer redraws hidden internal wire stubs through opaque surfaces.
+- No rotation changes.
+- Updated runtime VERSION metadata to v1.87.
+
+GEFANS v1.85 - structure tooltip fix and NEC file-open filter
+---------------------------------------------------------------
+- Fixed the Radiation Pattern 3D Plots tooltip being accidentally attached to the main structure drawing area.
+- Added a File -> Open chooser filter for NEC input/output files: *.nec, *.NEC, *.out, *.OUT.
+- Kept the v1.83/v1.84 rotation behavior unchanged.
+- Updated runtime VERSION metadata to v1.85.
+
+v1.84
+- Constrained-axis mouse remap only: Shift+left drag now uses vertical mouse motion for world-Y rotation, and Ctrl+left drag now uses horizontal mouse motion for world-X rotation.
+- Kept the v1.83 NEC5GI-like default left-drag rotation unchanged.
+- Updated runtime VERSION metadata and package/build-note names to v1.84.
+
+v1.83
+- Reworked default left-drag rotation to behave more like NEC5GI object-grab rotation.
+- Fixed vertical mouse direction, added dominant-axis filtering so horizontal Z rotation is not polluted by small vertical mouse jitter.
+- Kept continuous theta with no 180-degree clamp and roll-free default drag.
+- Updated runtime VERSION metadata and package/build-note names to v1.83.
+
+v1.83
+
+- Fixed default orbit direction so the object follows horizontal mouse movement instead of moving opposite to it.
+- Removed the 0..180 degree theta clamp from default NEC5GI-like rotation, so rotation no longer stops at 180 degrees.
+- Removed now-unused virtual-trackball helper code from the default path to eliminate the -Wunused-function warning.
+- Cleaned geometry-check bounding-box update indentation to eliminate -Wmisleading-indentation warnings.
+- Main structure and Radiation Pattern/Near Field default left-drag rotation changed to a stable NEC5GI-like orbit.
+- Horizontal mouse drag now performs roll-free yaw around the global Z axis; vertical drag performs pitch with a small pole clamp.
+- This removes the ambiguous virtual-trackball roll and the apparent jumps to unrelated orientations during normal rotate-around-Z viewing.
+- Shift/Ctrl constrained rotations remain available; the old virtual-trackball helper is kept in the source but is no longer the default mouse path.
+- Geometry regression suite from v1.79 is unchanged; parser/count tests remain PASS.
+
+- Added a geometry regression-test framework under tests/geometry/.
+- Added no-GUI CLI parser/count mode: `gefans --geometry-check <nec-file> [more.nec ...]`.
+- Added run script tests/geometry/run_geometry_tests.sh, which compares parser counts against `CM EXPECT:` lines.
+- Added initial NEC4/NEC5 geometry test decks for GW, GA, GM, GR, GX, SP/SM/SC, GH, NEC5 SP sphere, QP, CY, RP, CR, ST, NL, EX markers and LD markers.
+- Added GEOMETRY_CARD_TEST_MATRIX.txt and README_GEOMETRY_TESTS.txt for systematic visual verification against NEC5GI/reference screenshots.
+- Updated runtime VERSION metadata and package/build-note names to v1.83.
+
+v1.78
+- Fixed NEC5 GH helix/spiral parsing/rendering. GEFANS now interprets
+  `GH ITG NS TURNS ZLEN HR1 HR2 WR1 WR2 ISPX` with TURNS as number of
+  turns and HR1/HR2 as start/end radii, matching NEC5GI for Archimedean
+  spiral test geometry.
+- Fixed NEC5 SP sphere generator parsing/rendering. GEFANS now recognizes
+  `SP ITAG NTH NPH IALT X0 Y0 Z0 RAD TH1 TH2 PH1 PH2` and generates
+  triangular sphere patches instead of misreading the card as an NEC4 SP patch.
+- Updated runtime VERSION metadata and package/build-note names to v1.78.
+- Expanded the Edit NEC File card-builder help database in nec_card_help.c for NEC5 and NEC4 cards.
+- Added per-card field descriptions for geometry, excitation, frequency, ground, loading, near-field, radiation-pattern, network, transmission-line and execution/control cards.
+- Added missing card-builder entries for several NEC4 and NEC5 cards so Help can be opened without consulting the manuals for common cards.
+- Corrected NEC5 SP help/list entry to describe the NEC5 Sphere card, while NEC4 SP remains the Surface Patch card.
+
+v1.75
+- Refactored Edit NEC File card help: added nec_card_help.c / nec_card_help.h as a compiled-in per-card help database.
+- NEC5 card-builder Help now uses per-card help text with card-specific field descriptions for the first NEC5 batch instead of generic shared field hints.
+- xwin.c keeps the card-builder UI and falls back to the older generic help mechanism for cards not yet converted.
+- Added nec_card_help.c to Linux, MXE and MSYS2 build files.
+
+v1.74
+- Restored true virtual-trackball left-drag rotation in the Radiation Pattern / Near Field window.
+- Fixed pole-crossing Euler-angle continuity so spherical near-field rotation no longer reverses direction or collapses to vertical-only motion.
+
+v1.74
+- Radiation Pattern / Near Field window: replaced the v1.72 basis-orbit plain left-drag with a safe yaw/pitch orbit for the RP/NF view.
+- The new RP/NF drag path clamps theta before the old polar singularities, preventing the apparent up/down reversal seen on spherical near-field shells.
+- Structure-window rotation remains unchanged; Shift/Ctrl constrained RP/NF rotations remain available.
+
+v1.72
+- Radiation Pattern / Near Field window: replaced the default left-drag virtual trackball with a stable screen-orbit rotation for the RP/NF window only.
+- This avoids the apparent vertical drag reversal seen on spherical near-field shells near the virtual-trackball edge/pole.
+- Structure-window rotation is unchanged.
+
+v1.71
+- Rectangular Near Field: Cartesian tick labels are now drawn outside the selected surface plane instead of on top of the colour surface.
+- Rectangular Near Field: increased the number of displayed coordinate tick values on the two visible plane axes.
+
+v1.70
+- Rectangular Near Field: replaced simple X/Y span labels with Cartesian-style coordinate ticks along two sides of the selected slice plane.
+- Rectangular Near Field: kept the display uncluttered by showing only two scaled plane sides plus short axis labels.
+
+v1.69
+- Rectangular Near Field: added two compact dimension labels on the selected slice edges, showing the spans of the two in-plane axes.
+- The labels are drawn only once for the selected rectangular slice and avoid the older per-slice coordinate clutter.
+
+v1.68
+- Near Field UI: removed the cells+vec style from the visible style menu.
+- Near Field UI: renamed heatmap to surface and kept surface as the default static display style.
+- Near Field UI: spherical radius selector now groups radii using the same shell tolerance as the renderer, avoiding duplicate r entries from rounded NEC Cartesian output.
+- Radiation Pattern help/tooltips updated for the simplified Near Field style menu.
+
+v1.67
+- Simplified Radiation Pattern 3D Plots menu: Near Field is now a single entry again. GEFANS automatically selects rectangular or spherical near-field rendering from the NEC output.
+- The Near Field selector beside the style menu is now generic: for rectangular NF it selects the fixed coordinate slice (X/Y/Z value); for spherical NF it selects the radius shell.
+- Rectangular near-field rendering now draws only the selected slice from the selector instead of always drawing all available planes.
+- Updated Radiation Pattern window help text for automatic rectangular/spherical Near Field handling and the generic slice/radius selector.
+
+v1.66
+- Near Field controls: moved the spherical radius selector to the left of the floor slider.
+- Structure window: added a bottom status line showing #Segments, #Patches and #Frequencies for the currently loaded design.
+
+v1.65
+- Near Field rectangular/spherical separation fix: NE/NH input-line echoes are now scanned before the first FREQUENCY block, so spherical electric-field sections are not accidentally parsed as rectangular data.
+- NF Rect Cord now filters every rendering pass to rectangular samples only, including smooth surfaces, fallback cells and vector overlays.  This prevents spherical NEC NE/NH samples from appearing as vectors in NF Rect Cord.
+
+v1.64
+- Near Field Rect/Spher separation cleanup:
+  - NF Rect Cord now ignores spherical NE/NH data instead of displaying it as scattered rectangular vectors/points.
+  - Removed unused spherical-radius count helper to clean the Windows/MXE build warning.
+
+v1.64
+- Near Field rectangular display: removed the per-slice coordinate/span annotations from the 3D view to keep rectangular NF plots uncluttered.
+- Near Field spherical display: replaced the continuous radius slider with a discrete radius option menu placed beside the NF style menu. This is more appropriate because NEC spherical NF radii are discrete shells.
+
+v1.62
+- Fixed NF Spher Cord surface rendering.
+  - Spherical near-field samples reconstructed from Cartesian LOCATION output are now merged into a theta/phi grid with angular tolerance.
+  - Surface rendering now fills adjacent theta/phi cells from the actual NEC sample positions instead of drawing independent per-sample patches.
+  - Keeps the existing vector rendering and radius grouping from v1.61.
+
+v1.62
+- Fixed NEC spherical near-field parsing: spherical NE/NH output still prints Cartesian LOCATION X/Y/Z and Cartesian EX/EY/EZ or HX/HY/HZ components. GEFANS now detects spherical sampling from the NE/NH format/input line, computes r/theta/phi from X/Y/Z, and keeps printed field components as Cartesian for later spherical projection.
+- NF Spher Cord no longer treats the printed X/Y/Z columns as r/theta/phi, fixing empty or distorted spherical near-field displays for NEC outputs such as nearfield_dipole_spherical_test.out.
+
+v1.62
+- Fixed spherical-coordinate Near Field radius grouping.  NEC prints spherical NE/NH sample locations as rounded Cartesian X/Y/Z coordinates; recomputing radius from those values created many false radius shells.  GEFANS now groups spherical samples using a relative shell tolerance so one physical radius appears as one radius in the NF Spher Cord slider.
+- NF Spher Cord now renders the full spherical shell for rounded NEC Cartesian LOCATION output instead of a small false-radius subset.
+
+v1.59
+- Fixed v1.58 compile errors in parse_output.c caused by an accidental spherical-header check inserted into the current-segment parser.
+- Adjusted NF Spher Cord to work with NEC output that uses spherical sampling but still prints Cartesian LOCATION and Cartesian Ex/Ey/Ez/Hx/Hy/Hz components. The spherical renderer now derives r/theta/phi from the Cartesian sample positions and projects Cartesian complex fields onto r/theta/phi components for display.
+- Cleaned misleading-indentation warnings in the spherical near-field renderer.
+
+v1.58
+- Added Radiation Pattern menu hierarchy: 3D Plots -> Far Field and 3D Plots -> Near Field -> NF Rect Cord / NF Spher Cord.
+- Added initial spherical-coordinate Near Field parser/rendering support. Spherical NE/NH samples are stored with r/theta/phi coordinates and rendered as a theta/phi shell at the selected radius.
+- Added near-field spherical radius slider in the RP/NF controls.
+- Added nearfield_dipole_spherical_test.nec sample deck for spherical-coordinate NE/NH testing.
+
+v1.58
+- Fixed MXE static/shared packaging scripts so each script forces the correct target class.
+  build_windows_mxe_static.sh now always uses x86_64-w64-mingw32.static by default and ignores any exported MXE_TARGET=...shared environment variable.
+- Added a static-package dependency guard: the static script now aborts if the produced gefans.exe still imports GTK/GLib/libpng/zlib-style runtime DLLs.
+- build_windows_mxe_shared.sh now similarly forces a .shared target by default.
+
+v1.58
+- Added separate MXE package scripts for shared and static Windows builds:
+  build_windows_mxe_shared.sh and build_windows_mxe_static.sh.
+- build_windows_mxe.sh is now a compatibility wrapper for the shared package build.
+- Shared package keeps the portable DLL layout; static package builds with x86_64-w64-mingw32.static and writes a dependency report.
+- Suppressed GLib-GIO UWP app-info warnings in internal CLI/helper modes used by simulation and S-parameter extraction.
+- Radiation Pattern window export menu now uses label "PostScript" instead of "EPS", matching the other windows.
+
+v1.58
+- Fixed a C string literal regression in the new Radiation Pattern Export -> EPS/PNG callbacks from v1.54. The build now compiles cleanly again.
+- Kept the v1.54 Windows packaging changes and RP Export menu functionality.
+
+v1.54
+- Windows packaging: package scripts now copy a broad portable runtime DLL set beside gefans.exe so GEFANS no longer depends on unrelated DLLs already present in PATH on the build machine.
+- Windows packaging: added run_gefans.bat and run_gefans_console.bat helper launchers to set PATH to the package folder on target systems.
+- Radiation Pattern window: added Export menu/button with EPS and PNG output.
+- PNG export path from v1.53 retained.
+
+GEFANS v1.54
+------------
+- Fixed Windows PNG export crash by exporting the existing backing pixmap
+  directly instead of forcing a redraw from inside the PNG export path.
+- Prevented the Radiation Pattern frame from being accidentally repainted into
+  the Structure pixmap during File -> Export -> PNG.
+- Failed PNG exports now remove incomplete zero-byte/partial output files.
+- Runtime version string updated to v1.54.
+
+GEFANS v1.51
+============
+- Fixed Windows Export->PNG crash by using the GdkDrawable API for backing pixmaps instead of treating pixmaps as GdkWindow objects.
+- PNG export now writes RGB PNG data directly, avoiding palette/pixel-index assumptions on Win32/GTK2.
+- Export file dialog focus handling now checks drawing-area widgets before grabbing focus.
+
+GEFANS v1.50
+============
+
+- Windows CLI help/version console output restored for GUI-subsystem builds.
+- On Windows, gefans.exe now attaches to the parent console for -h/--help and
+  -v/--version so CMD/PowerShell can display the text while normal GUI startup
+  remains unchanged.
+- Runtime version string updated to v1.50.
+
+GEFANS v1.49
+------------
+
+- Surface/patch models shown in Wire-grid mode now use a cached unique-edge
+  representation for normal drawing, not the per-patch edge drawing pipeline.
+- Shared mesh edges are drawn only once where possible, reducing duplicate line
+  drawing for imported patch meshes.
+- This optimization is independent of Windows Large Model Fast Rotate; it also
+  applies to full-quality Wire-grid display after mouse release.
+- Runtime version string updated to v1.49.
+
+GEFANS v1.48
+------------
+
+- Improved Windows Large Model Fast Rotate for patch-heavy models viewed in
+  Wire-grid mode.
+- The fast preview now uses a much sparser edge-only surface preview, avoiding
+  thousands of duplicated patch-edge line draws during rotate/zoom.
+- Full-quality wire-grid drawing is still restored after the mouse action stops.
+- Runtime version string updated to v1.48.
+
+GEFANS v1.46
+
+- Versioning: promoted the current checked GEFANS baseline from v1.45 buildprep
+  numbering to release version v1.46.  Future packages should continue as
+  v1.47, v1.48, etc. for both Windows and Linux changes.
+- Runtime version string updated to v1.46.
+- Radiation Pattern window: default gain scale changed from lin.P to arrl.
+- Help system: retained the expanded Main Structure, Simulation tab and Solvers
+  tab help texts added during the late v1.45 buildprep work.
+- Baseline also includes the checked v1.45 buildprep fixes through buildprep82:
+  near-field vector controls and heatmap behaviour, 2D polar scale ticks,
+  independent RP X/Y/Z buttons, shift-right zoom rectangle, front peel zoom
+  enable/range settings, simulation/solver help split, and source cleanup.
+
+
+GEFANS v1.45 buildprep61
+- Main Structure window: removed the old xnecview bottom status text
+  (frequency/maxgain/vgain) so radiation-pattern information is shown only
+  in the Radiation Pattern window.
+- Removed the unused cleanup_runtime_dirs_for_nec() helper/prototype left after
+  the unified simulation cleanup rework; this clears the MXE -Wunused-function
+  warning.
+GEFANS v1.45 buildprep59
+
+- Simulation solver DLL lookup:
+  - child solver commands now prepend both the selected solver executable directory
+    and its sibling lib directory to PATH on Windows
+  - keeps Linux LD_LIBRARY_PATH behaviour for solver_dir/lib
+  - intended layout: solvers/<solver.exe> and solvers/lib/<solver DLLs>
+
+GEFANS v1.45
+
+- Restored the v1.22 default window size numbers and side-window placement:
+  Radiation Pattern on the left of the structure window and Sim Results on the right.
+- No other code paths were changed.
+
+GEFANS v1.44
+
+- Reload/current-animation stability:
+  - initialize every Segcur record when building current geometry from NEC input/output
+    so File->Reload does not reuse stale patch-current fields from previous allocations
+  - reset parser-local surface state at the start of every NEC input parse
+  - no changes to the v1.36/v1.43 animation drawing path itself
+
+GEFANS v1.43
+
+- Currents animation:
+  - restored the exact v1.36 current-animation code path for surfaces/patches
+  - removed the forced current-display reload/rebuild introduced after v1.36
+    because it changed the surface animation behaviour
+
+GEFANS v1.41
+
+- Animate Currents:
+  - surface/patch colours now use the same |I| spatial distribution as Print
+    Currents with a coherent global animation envelope
+  - avoids the checkerboard/photo-rhythmic effect caused by local patch vector
+    phase/orientation differences between neighbouring mesh elements
+  - wire-current animation remains phase-aware
+
+GEFANS v1.40
+
+- Build fix only:
+  - added the missing prototype for fit_structure_to_window() in gefans.h
+    to remove the implicit declaration warning in xwin.c
+
+GEFANS v1.39
+
+- Animate Currents:
+  - restored real animation of current colours using instantaneous current amplitude
+    while preserving the Print Currents |I| scale
+  - added fallback for surface patches that have valid equivalent current magnitude
+    but transiently missing vector components immediately after simulation/reload
+- Build cleanup:
+  - fixed unused variable warning in ensure_current_display_state_clean()
+  - added prototype for fit_structure_to_window() to remove implicit declaration warning
+
+GEFANS v1.38
+
+- Currents animation:
+  - surface and wire colours in Animate Currents now use the same stable |I|
+    amplitude values as Print Currents
+  - removed the phase-dependent colour amplitude path which could produce
+    different surface-current pictures before and after a full program restart
+  - fixed the current-display rebuild dirty flag so a completed rebuild is not
+    immediately marked dirty again
+
+GEFANS v1.37
+
+- Currents / Animate Currents:
+  - added a clean current-display rebuild before entering Print Currents or
+    Animate Currents after simulation/reload
+  - this reloads the NEC input/output from disk like a fresh program start,
+    then restores the selected frequency, so patch/surface current animation
+    no longer uses stale current/geometry state after a solver run
+  - resets animation phase/busy state before rebuilding current displays
+
+GEFANS v1.36
+
+- Sim Results / NEC .out GAIN plot:
+  - fixed a repaint issue where zooming the main structure window could clear
+    or replace the Sim Results contents until the user clicked in that window
+  - GAIN refresh is now requested only from Radiation Pattern view changes
+  - Radiation Pattern GAIN updates now force a full Sim Results redraw instead
+    of the older partial/vgain-only redraw path
+
+GEFANS v1.35
+
+- Main structure window:
+  - new designs are fitted to the actual realized window size on the first redraw
+    instead of relying on a fixed initial zoom. This makes small/flat designs
+    open filling the structure window much better.
+
+GEFANS v1.34
+
+- Structure view:
+  - increased the default initial zoom so newly opened designs fill the main
+    window much better instead of appearing very small on first load
+
+GEFANS v1.33
+
+- Fixed Simulation progress bar for parametric sweeps.
+  - Progress is now global over all parametric steps instead of restarting or
+    using stale per-command totals.
+  - NEC .out, S-parameter, and Both modes are counted with appropriate weights
+    based on frequency steps and S-parameter ports.
+  - During each solver run, the current run progress contributes to the global
+    parametric percentage.
+
+GEFANS v1.32
+
+- Sim Results: x-axis units (MHz / sweep variable) now use about one space
+  after the last x-axis number instead of the wider offset.
+
+GEFANS v1.31
+
+- Sim Results / NEC .out GAIN plot:
+  - restored real-time update of viewer-gain curves while rotating the Radiation Pattern window
+  - vgain is recalculated from the RP window view during RP drag/zoom/reset and Sim Results refreshes immediately
+
+GEFANS v1.30
+
+- Sim Results:
+  - moved the X-axis unit labels (MHz / sweep variable name) a few character
+    spaces to the right of the last tick value
+  - added a little extra bottom clearance so the labels of the lowest plot are
+    not clipped when the window opens
+
+GEFANS v1.29
+
+- File -> Settings: replaced the Sim Results Font Size slider with a spin button
+  offering the discrete values 0.8, 1.0, 1.2, 1.4 and 1.6.
+- Added five distinct Sim Results font levels so each discrete value maps to a
+  visibly different font size.
+- Left the Sim Results plot margins unchanged.
+
+GEFANS v1.28
+
+- File -> Settings / Sim Results Font Size:
+  - slider now uses finer 0.01 steps instead of coarse 0.05 steps
+  - Sim Results plot geometry/margins no longer scale with the font-size slider;
+    only the drawn text changes size
+
+GEFANS v1.27
+
+- File -> Settings:
+  - added a Sim Results Font Size slider (0.80x to 2.00x)
+  - the slider affects only Sim Results plot text, labels, readouts and plot margins
+  - GTK menus/buttons/tabs are not affected
+
+GEFANS v1.26
+
+- Final default window-layout trim:
+  - structure/main window X reduced by another 5%
+  - structure/main window Y increased by 5%
+  - Sim Results Y increased by 15%
+
+GEFANS v1.25
+
+- Adjusted default desktop window layout:
+  - structure/main window width reduced by 5%
+  - structure/main window height reduced by 15%
+  - Radiation Pattern window height reduced by 15%
+
+GEFANS v1.24
+
+- Window layout: structure window is placed on the left full-height; Sim Results on the top-right; Radiation Pattern on the bottom-right, proportional to the current screen size.
+- Sim Results / NEC .out tab: renamed vgain button to GAIN and maxgain button to MaxGAIN.
+
+GEFANS v1.23
+
+- Animate Currents bottom controls simplified:
+  - removed the unused current/charge/E/H scale sliders
+  - removed the P toggle
+  - kept only a labelled Speed slider
+- Print Currents bottom controls simplified:
+  - removed the old yes/no distance-compensation menu
+  - removed the lock button
+  - kept current colour floor/gamma controls
+
+GEFANS v1.22
+
+- Animate Currents:
+  - fixed surface-patch current animation scaling.
+  - surface patch instantaneous current now uses the same equivalent-current
+    scale as Print Currents, instead of comparing raw current-density vector
+    components against the Print Currents peak scale.
+  - this should prevent the ground plane under/around microstrip structures
+    from being artificially coloured at high levels during animation.
+
+GEFANS v1.21
+
+- Animate Currents:
+  - changed the colour mapping from phase hue to instantaneous current amplitude
+    using the same fixed |I| scale as Print Currents
+  - surface patches and wires now use current_amp_color()/cu->maxI so low-current
+    ground meshes stay low/blue instead of being visually boosted by phase colour
+  - added the |I| colour legend during coloured current animation
+
+GEFANS v1.20
+
+- Sim Results / S parameter:
+  - Smith marker/readout impedance is now computed from the displayed Sii
+    reflection coefficient, so R/X/|Z| are consistent with the dB plot and
+    with the selected Z0 renormalization.
+  - Added an asterisk marker on the S-parameter Smith chart at the current
+    marker frequency.
+
+GEFANS v1.19
+
+- Looks and feel:
+  - selected wire segment in View->Show Mesh/Wire Info is highlighted in red
+  - selected patch in View->Show Mesh/Wire Info gets a red outline
+  - selected wire/patch from Simulation->Currents->Print Currents is highlighted in red
+  - File->Settings now includes an Extended menu toggle
+  - when Extended menu is off, advanced View and Currents menu items are hidden
+- Build cleanup:
+  - removed unused S-parameter helper functions that produced -Wunused-function warnings
+
+GEFANS v1.18
+
+- S-parameter Z0 handling fixed:
+  - changing Z0 now renormalizes displayed S-parameters instead of scaling the impedance readout
+  - impedance readouts remain physical impedance values derived from the Touchstone reference impedance
+  - Smith, magnitude and phase use the selected Z0 for the displayed reflection/S-parameters
+  - Touchstone R reference value is parsed from the option line when present; default is 50 ohm
+
+GEFANS v1.17
+
+- Sim Results / NEC .out tab:
+  - removed the dir and phi/abs buttons from the NEC .out tab
+  - right-axis curves now use the same colour as the right Y-axis labels
+  - vgain is now recalculated from the Radiation Pattern window orientation,
+    so rotating the RP view changes the vgain plot values
+- Sim Results / S parameter tab:
+  - the existing Z0 entry now also redraws S-parameter Smith/readout impedance
+    values using the selected reference impedance
+- Simulation / S-parameter extraction:
+  - local embedded SnP runs now pass the current Z0 value instead of using the
+    hard-coded 50 ohm default
+
+GEFANS v1.16
+
+- Build fix: corrected escaped newline in readfile() missing-file warning.
+
+GEFANS v1.15
+
+- Sim Results state fix:
+  - reloads/clears stale NEC .out data after S-parameter-only simulations too
+  - missing .out files are now treated as "no data" instead of falling through
+    to a NULL file handle and crashing on reload
+  - S-parameter marker drawing no longer uses stale NEC .out rp_index/frequency,
+    so the S-parameter marker can move independently after .out data is removed
+
+GEFANS v1.14
+
+- Sim Results window:
+  - split controls into two tabs: "NEC .out" and "S parameter"
+  - removed the S Param toggle button; the selected tab now chooses which dataset is displayed
+  - NEC tab shows "No NEC .out data found" instead of entering the NEC plot path when no .out data is loaded
+  - S-parameter tab shows "No S-parameter data found" when no .sNp data is available
+  - reload/post-simulation path invalidates S-parameter cache so stale data is not reused
+
+GEFANS v1.13
+
+- Sim Results / S Param mode:
+  - marker readouts no longer stop at four selected Sij traces
+  - increased S-parameter marker readout capacity so multi-port selections
+    such as 5-port S11..S55 can be displayed
+
+GEFANS v1.12
+
+- Sim Results / Sij Sel:
+  - rebuilds the Sij selector menu dynamically on each click, after the current
+    Touchstone file is loaded
+  - fixes stale Sij menus that stayed at S11 when switching/opening a multi-port
+    design such as 5Dip.s5p
+
+GEFANS v1.11
+
+- Sim Results / S Param:
+  - Touchstone discovery now prefers the port count implied by the .nec EX cards.
+  - If several files are present for the same design, e.g. .s1p and .s5p,
+    the multi-port file is selected instead of the old one-port file.
+  - Sij Sel is therefore populated up to the actual loaded port count.
+
+GEFANS v1.10
+
+- Build fix for v1.09 S-parameter interpolation path:
+  - restored the Touchstone reader and exported S-parameter sweep helper functions
+  - removed interpolated-data point markers; interpolated curves are dashed overlays only
+  - removed unused helper/warning sources introduced by the split inter-grid work
+
+GEFANS v1.09
+
+- Sim Results / S Param / S Inter:
+  - fixed the core reason interpolated overlays were not visible: _inter.sNp
+    files often have a different number of frequency samples, so they were
+    previously skipped by the loader
+  - added separate storage/drawing path for interpolated data with its own
+    frequency grid
+  - interpolated data is now drawn as dashed overlay with + markers on
+    magnitude, phase and Smith plots
+
+GEFANS v1.08
+
+- Build fix: append_inter_sparam_overlays() no longer calls sparam_label_is_inter() before its definition.
+- Cleaned up two misleading-indentation warnings in S-parameter plotting.
+
+GEFANS v1.07
+
+- NEC .out Sim Results:
+  - slightly tightened the right-side marker strip compared with v1.06
+- S Param / S Inter:
+  - made interpolated overlays visually obvious even for dense _inter.sNp files
+    by drawing periodic + markers on the dashed interpolated curve
+  - made _inter file lookup more tolerant of Touchstone extension case
+
+GEFANS v1.06
+
+- Sim Results / NEC .out mode:
+  - tightened the right-side marker strip: slightly wider than v1.03,
+    smaller than v1.05, to reduce unused empty space
+- Sim Results / S Param mode:
+  - made S Inter overlay discovery more robust by deriving *_inter.sNp
+    filenames directly from every loaded normal .sNp file and appending them
+    when present
+
+GEFANS v1.05
+
+- Sim Results / NEC .out mode:
+  - adjusted the right-side marker strip to be only slightly wider than v1.03
+  - kept compact marker labels from v1.04, but restored more plot width
+
+GEFANS v1.04
+
+- Sim Results / NEC .out mode:
+  - widened the right-side marker strip so marker readouts are not clipped
+  - shortened marker labels (gain, f/b, R, X, |Z|, etc.) to keep the strip compact
+  - preserved the order: plot, right Y-axis labels, marker values, window edge
+
+GEFANS v1.03
+
+- Sim Results / NEC .out mode:
+  - moved marker readouts back outside the plot, but into a compact right-side
+    strip after the right Y-axis labels
+  - restored useful plot width while keeping marker text off the curves and
+    away from right-axis numeric labels
+
+GEFANS v1.02
+
+- Sim Results / NEC .out mode:
+  - marker readouts now appear inside the graph area, upper-right, like
+    S-parameter mode
+  - restored sane plot width after the external marker strip made plots too
+    narrow and left large unused areas
+
+GEFANS v1.01
+
+- NEC .out Sim Results:
+  - reserved a wider right-side marker strip so marker values no longer overlap
+    the right Y-axis tick labels.
+- S Param / S Inter:
+  - interpolated _inter.sNp curves are now drawn as dashed overlays on top of
+    the normal curves, using the same base colour, so interpolation quality is
+    visually checkable.
+  - _inter points use plus markers while normal data keeps the existing x markers.
+
+GEFANS v1.00
+
+- Sim Results / NEC .out Swap Var:
+  - fixed marker picking by searching all visible swept-variable points instead
+    of preferring the previous output index
+- Sim Results / NEC .out marker readouts:
+  - reserved a wider right-side strip so marker values are not clipped
+- Sim Results / S Param:
+  - S Inter now overlays interpolated _inter.sNp data on top of the normal
+    .sNp data instead of replacing the normal data
+
+GEFANS v0.99
+
+- Sim Results / NEC .out Swap Var:
+  - fixed marker picking so clicks are matched against all visible sweep points,
+    not only entries that also carry RP/CU/NF data; this prevents the marker
+    from sticking to the first sweep value
+- Sim Results / S Param:
+  - normal .sNp files are now used by default instead of _inter.sNp
+  - added an "S Inter" toolbar toggle to switch to the interpolated _inter.sNp
+    result set when desired
+  - Sij Sel menu is now limited to the actual number of ports loaded from the
+    current Touchstone files
+
+GEFANS v0.98
+
+- NEC .out Swap Var:
+  - fixed marker selection so clicking a different swept-variable value no longer
+    gets reset back to the first value by the control refresh path
+- S-parameter parametric sweep:
+  - Swap Var is now available for S-parameter sweep files
+  - S-parameter magnitude/phase plots can show Sij versus swept variable at the
+    selected frequency
+  - S-parameter marker picking works on the swept-variable axis
+
+GEFANS v0.97
+
+- Sim Results / NEC .out mode:
+  - fixed Swap Var mouse picking by decoupling the x-axis marker mapping from
+    the Smith chart draw state
+- Parametric Simulation:
+  - S-parameter mode is now enabled for PA/SY parametric sweeps
+  - parametric S-parameter runs generate Touchstone files named
+    <nec base>&<var>=<value>.sNp and <nec base>&<var>=<value>_inter.sNp
+  - Both mode can generate the NEC .out sweep and the S-parameter sweep in the same run
+- Sim Results / S Param mode:
+  - Touchstone reader now detects parametric S-parameter sweep files using '&'
+    or '$' separators
+  - S-parameter magnitude/phase/Smith plots can draw multiple sweep curves with
+    colour-coded marker readouts
+
+GEFANS v0.96
+
+- Sim Results / NEC .out mode:
+  - made Swap Var selected-point markers visibly stronger on the curves
+  - Smith chart now shows marker legends/readouts on the right side
+  - in sweep cases, Smith chart now marks the selected point on each visible curve
+- Sim Results window:
+  - changed window-2 present path to direct pixmap blitting instead of
+    gdk_window_set_back_pixmap()+clear, to reduce X/resize instability
+  - expose_event2 now redraws the existing backing pixmap directly
+
+GEFANS v0.95
+
+- Sim Results / NEC .out mode:
+  - added visible point markers in Swap Var plots for the currently selected marker
+- Sim Results window:
+  - removed the forced direct gdk_window_clear() from setrpfreq(); redraw2=1 is
+    now used on its own, to avoid another resize-related race seen on Rocky 8 / WSL2
+
+GEFANS v0.94
+
+- Build fix:
+  - moved the idxOK macro before marker_value_string(), fixing the implicit
+    declaration warning and undefined reference during link
+
+GEFANS v0.93
+
+- Build fix:
+  - added forward declaration for outX2 used by redraw_sim_window(), fixing
+    the xwin.c compile error introduced in v0.92
+
+GEFANS v0.92
+
+- Sim Results / NEC .out mode:
+  - marker readouts now also support parametric sweep plots with many curves
+  - marker readouts now also work in Swap Var mode
+  - in multi-output sweep plots, marker readout shows one colour-coded line
+    per visible output curve at the selected marker position
+- Sim Results window:
+  - reworked resize handling to use a safe deferred pixmap rebuild, matching
+    the other windows, to prevent resize crashes
+
+GEFANS v0.91
+
+- Sim Results / NEC .out mode:
+  - moved marker readouts farther right so they do not overlap the right-axis
+    values when a plot has two curves
+- Sim Results window:
+  - added defensive guards for very small/temporary resize states
+  - added NULL/size checks in the X2 drawing backend to prevent crashes while
+    resizing the Sim Results window
+
+GEFANS v0.90
+
+- Sim Results / NEC .out mode:
+  - marker readout restyled to match S-parameter mode
+  - marker values now appear in the reserved right-side strip with
+    small black text and coloured swatches per quantity
+
+GEFANS v0.89
+
+- Sim Results / S Param mode:
+  - Smith chart moved to the top plot position
+  - Phase remains in the middle
+  - Magnitude moved to the bottom
+- Removed the unused draw_marker_box() helper to clear the -Wunused-function compile warning in freqplot.c
+
+GEFANS v0.88
+
+- Sim Results / S Param mode:
+  - Smith chart now shows the same grid value labels as NEC .out mode:
+    real-axis resistance values and +/-j reactance labels on the arcs
+
+GEFANS v0.87
+
+- Sim Results / S Param mode:
+  - fixed marker colour swatches so they are drawn next to the marker readouts
+    instead of appearing detached elsewhere in the plot area
+  - Smith chart right-side readout now shows frequency and per-trace
+    impedance values in ohms: R, X and |Z|
+  - removed the extra floating S-parameter legend from the phase/magnitude plots
+    because the marker readout strip now acts as the clean legend
+
+GEFANS v0.86
+
+- Sim Results S-parameter mode layout cleaned up:
+  Smith chart on top, phase in the middle, magnitude at the bottom.
+- S-parameter marker readouts moved to a reserved right-side readout strip
+  so they do not overlap the graphs.
+- S-parameter titles/readouts use normal/small black plot text instead of
+  oversized labels.
+- NEC .out Sim Results drawing path left unchanged.
+
+GEFANS v0.85
+- Improved S-parameter Sim Results labels: larger black plot titles and marker readout moved outside the graph area.
+- Improved S-parameter Smith chart with grid and cleaner diagonal Sii plotting/readout.
+
+GEFANS v0.84
+- Sim Results plots now show marker values at the upper-right of each graph.
+- Added initial Touchstone .sNp support in Sim Results with S-parameter magnitude/phase plots and multiport Sij checkboxes.
+- Sim Results can auto-load a .sNp file with the same design prefix.
+
+GEFANS v0.83
+- Improved Show Mesh/Wire Info wire-label placement so element and tag labels no longer overlap.
+- Patch picking in Show Mesh/Wire Info now skips front-peel-clipped patches and selects the visible/front patch under the cursor.
+
+GEFANS v0.82
+- Fixed v0.81 compile error in Show Mesh/Wire Info front-patch picking.
+
+GEFANS v0.81
+- Improved View -> Show Mesh/Wire Info wire-label placement so element/tag labels do not sit on top of the wire.
+- Surface/patch picking now prefers the front-most projected patch under the click instead of the first matching rear patch.
+
+GEFANS v0.80
+- Added View -> Show Mesh/Wire Info for interactive patch/wire inspection.
+- Clicking a patch shows its element, edge/node labels and node coordinates.
+- Clicking a wire segment shows its tag/element labels and segment endpoint coordinates.
+
+GEFANS v0.79
+- Fixed compile error in Print Currents click-selection support by adding the required static function declarations.
+
+GEFANS v0.78
+- Print Currents Table now waits for a click on a wire segment or patch element instead of dumping all current records immediately.
+- Clicking an element in Print Currents view shows that element's current over all available frequencies.
+
+GEFANS v0.77
+- Fixed Print Currents Table line breaks so rows display correctly.
+- Added a diagnostic when the selected frequency has no current records.
+
+GEFANS v0.76
+- Fixed build issue in the enhanced Print Currents table by moving/prototyping current-table state before use.
+
+GEFANS v0.75
+- Enhanced Simulation -> Currents -> Print Currents with an automatic current table window.
+- The table lists element id, kind, current magnitude, phase and derived real/imaginary values for the selected frequency/output set.
+- The legacy color/current visualization remains unchanged.
+
+GEFANS v0.74
+- Wires Elem Nr labels are offset away from the wire centerline for better readability.
+
+GEFANS v0.73
+- Wires Tag Nr and Wires Elem Nr labels are now bold.
+- Wire label colour is black on white background and white on black background.
+
+GEFANS v0.72
+- Added separate View -> Wires Tag Nr with the older tag-number behavior.
+- View -> Wires Elem Nr remains the global wire-element numbering mode.
+- Reduced Wires Elem Nr label font size to roughly half the previous size.
+
+GEFANS v0.71
+- Fixed build error in Wires Elem Nr zoom-out labels by adding the missing main-window small-font drawing helper.
+
+GEFANS v0.70
+- Wires Elem Nr labels now shrink much more aggressively when zooming out.
+
+GEFANS v0.69
+- Wires Elem Nr labels now shrink when zooming out.
+- Renamed Show Element/Wire/Tag Current to Show Element Current.
+- Show Element Current now uses a single global element id for wire segments and surface patches.
+
+GEFANS v0.68
+- Renamed View -> Wires Tag Nr to View -> Wires Elem Nr.
+- Wires Elem Nr now labels every wire segment with its absolute element/segment number in red using a larger label size.
+
+GEFANS v0.67
+- Wires Tag Nr view now shows wire numbers in blue and tag numbers in red (for tags > 1).
+- Show Element/Wire/Tag Current now accepts absolute or local segment numbering when a wire tag is provided.
+- Show Element/Wire/Tag Current now lists current magnitude and phase for all available frequencies.
+
+GEFANS v0.66
+- Wire-only designs now default to Wire-grid view.
+- Wires Tag Nr highlights tag numbers greater than 1 in red.
+- Renamed Simulation -> Print Currents to Simulation -> Currents, with Print Currents and Animate Currents entries.
+- Added Show Element/Wire/Tag Current dialog.
+
+GEFANS v0.65
+- Fixed compile error in V/I Source menu rebuild by moving the menu background helper declaration before use.
+
+GEFANS v0.64
+- Compile fix for V/I Source menu rebuild helper prototype.
+
+GEFANS v0.63
+- Fixed V/I Source selector to handle more than four EX/input-source entries and rebuild dynamically after loading simulation results.
+- Fixed local parallel SnP progress to count live frN jobs while each output.srcN is running.
+
+GEFANS v0.62
+- Fixed missing SnP output rename helper so v0.61 builds again.
+
+GEFANS v0.61
+- Rolled back the risky v0.60 S-parameter progress/name handling that could break NEC2/NEC4 runs.
+- Kept S-parameter output rename handling isolated to successful S-parameter runs only.
+
+GEFANS v0.59
+- Fixed S-parameter progress counting: serial SnP now counts frequency sections in temp/output.srcN, and parallel SnP uses frequency-step totals instead of port-only totals.
+
+GEFANS v0.58
+- Fixed compile ordering for SnP progress helper functions.
+
+GEFANS v0.57
+- Removed temporary server NL sidecar files after runs.
+- Added terminal frequency options for MSH/STL wire-grid import.
+- Added SnP progress tracking for local runs; server progress is marked unsupported.
+
+GEFANS v0.56
+- Server NEC5 NL runs now create uppercase temp .NL sidecars and rewrite the temp NL card accordingly.
+
+GEFANS v0.55
+- Fixed v0.54 compile error in server NL sidecar handling.
+
+GEFANS v0.54
+- Server NEC5 NL temp deck support: create temp .NL/.nl sidecars and rewrite the temp NL card to the temp uppercase .NL filename.
+
+GEFANS v0.53
+- Fixed Server mode for NEC5 NL decks generated through temporary numeric input files.
+
+GEFANS v0.52
+- Server-mode commands now pass NEC/output basenames to server wrappers after changing to the project directory, avoiding remote absolute-path failures.
+
+GEFANS v0.51
+- Added server solver execution logic for NEC output and S-parameter output.
+- Server mode now disables Serial and always uses the parallel server flags (-par_cpu/-par_gpu).
+- Updated README with the server command formats.
+
+GEFANS v0.5
+- Updated the runtime version to v0.5.
+- Replaced the window decoration icon with the provided radiation-pattern image.
+- Added the version string to GEFANS window titles.
+
+GEFANS v0.4at
+-------------
+- NEC4 editor control cards: added EK and SY.
+- Moved main Reload command into File -> Reload and removed the standalone toolbar reload button.
+
+GEFANS v0.4as
+-------------
+- Add Solvers tab notice for optional lib subfolder.
+- Add LD_LIBRARY_PATH only when <Solvers Directory>/lib exists.
+
+GEFANS v0.4ap
+------------
+- Reduced Simulate dialog width by another 10%.
+
+GEFANS v0.4ak
+-------------
+- Fixed animation/reload state by leaving animation mode before reread/open and resetting animation phase/busy state.
+
+GEFANS v0.4aa
+------------
+- Poll the temporary numericized .out as an alternate progress source for NEC2-style solvers that rename output only at the end.
+- Disable Run Sim while a simulation is running.
+
+GEFANS v0.4u
+------------
+- Rotation/editor cleanup.
+
+GEFANS v0.4t
+------------
+- Fixed Simulation tab solver option sensitivity and wire segment rule application.
+
+GEFANS v0.4p
+------------
+- Fixed embedded parallel child PATH handling for wrapper solvers such as aegnec2_wrapper.sh.
+
+GEFANS v0.4n
+------------
+- Fixed embedded parallel output naming for wrappers such as aegnec2_wrapper that create default frN.out internally.
+
+GEFANS v0.4l
+------------
+- Ensure solver directory is prepended to PATH when running solvers/helpers, so wrappers such as aegnec2_wrapper can find helper executables in the same directory.
+- Match solver path handling between validation and execution for absolute/relative paths.
+
+GEFANS v0.4k
+------------
+- Apply the numericized solver deck path consistently across NEC2, NEC4 and NEC5 solver families and all normal/parallel/S-parameter/parametric run modes.
+- Strip PA/SY cards from temporary decks for NEC2 and NEC4.
+- Pass the old-output parser flag to embedded S-parameter extraction for NEC2 and NEC4.
+
+GEFANS v0.4j
+------------
+- For NEC4 solver runs, numericized temporary decks strip PA/SY cards after expression expansion.
+
+GEFANS v0.4h
+------------
+- Fixed cleanup so exact <design>.out and <design>.inp are deleted before both normal and parametric runs.
+
+GEFANS v0.4g
+------------
+- Clean previous matching .out/.inp files before every normal and parametric simulation run.
+
+GEFANS v0.4f
+------------
+- UI cleanup for keep .inp checkbox and cleanup of old parametric .out files before new sweeps.
+
+GEFANS v0.3am
+-------------
+- UI/rotation and simulation-run responsiveness fixes.
+
+GEFANS v0.3ak
+-------------
+- Pass -nec4 to embedded NEC_SnP_extract when running S-parameter extraction with NEC4 solvers.
+
+GEFANS v0.3aj
+-------------
+- Fixed embedded helper build by adding self executable path resolution used by the integrated helper dispatch.
+
+GEFANS v0.3ah
+-------------
+- Fixed missing cmd_open_results prototype used by Simulate dialog Open Results button.
+
+GEFANS v0.3ag
+-------------
+- Fixed Simulate dialog Open Results button.
+- Cleaned build warning in simulation run cleanup path.
+
+GEFANS v0.3af
+-------------
+- Run solver commands from the NEC file directory so relative NEC5 NL files resolve next to the .nec file.
+
+GEFANS v0.3ad
+-------------
+- Updated Simulation dialog defaults and CPU/GPU sensitivity.
+
+GEFANS v0.3ac
+-------------
+- Simulation -> Simulate now refuses to open when no NEC design is loaded and shows an error message instead.
+
+GEFANS v0.3x
+------------
+- Fixed Mouse Wheel Zoom Speed so the slider visibly changes the wheel zoom factor.
+
+GEFANS v0.3w
+------------
+- Fixed Mouse Wheel Zoom Step so it acts as a wheel-speed multiplier instead of a raw zoom factor.
+- Values below 1.0 now make wheel zoom gentler instead of reversing zoom direction.
+
+GEFANS v0.3v
+------------
+- Adjusted Mouse Wheel Zoom Step setting range to 0.80..1.50.
+
+GEFANS v0.3t
+------------
+- Moved the black-background toggle and front peel zoom control into a new File -> Settings dialog.
+- Added a new mouse wheel zoom step setting in the Settings dialog.
+- Removed the front peel zoom slider from the main window bottom bar.
+
+GEFANS v0.3s
+------------
+- Fixed current animation after switching designs without restarting GEFANS.
+- Reset animation busy/phase state when a different design is loaded.
+- Allow animated current-coloured rendering for NEC5/NL surface-only models that have patch currents but no real wire-current segments.
+
+GEFANS v0.3r
+------------
+- Extended front peel zoom/clipping to Print Currents mode for filled NEC5 NL/surface meshes.
+- Current-coloured surface patches and current wire overlays now obey the same front-peel clip plane as normal filled surface views.
+- The front peel zoom control is now visible in Print Currents mode when a filled surface/NL model is loaded.
+- Updated runtime version string to v0.3r.
+
+GEFANS v0.3q
+------------
+- Fixed stale geometry scale after opening a different design without restarting: reread() now resets extr_str as well as extr.
+- This prevents a previous large wire model from making a later smaller NEC5 NL/surface model appear tiny at the centre.
+- Invalidated the front-peel depth cache when geometry is reloaded so clipping is recomputed for the new design.
+- Updated runtime version string to v0.3q.
+
+GEFANS v0.3p
+------------
+- Reset view/zoom/translation/rotation state when opening a different design without restarting GEFANS.
+- Reset the front-peel threshold when a different design is loaded, preventing a previously zoomed wire model from leaving NEC5 NL/surface models partially peeled.
+- Reset sweep/output selection state before rereading newly selected files.
+- Updated runtime version string to v0.3p.
+
+GEFANS v0.3o
+------------
+- Fixed the remaining inverted horizontal/X direction in virtual-trackball mouse rotation.
+- Updated the runtime VERSION string to v0.3o.
+
+GEFANS v0.3n
+------------
+- Reversed the virtual-trackball mouse-drag direction so the model follows the mouse motion naturally.
+- Updated the runtime VERSION string to v0.3n, so `./gefans` prints the packaged version correctly.
+
+GEFANS v0.3m
+------------
+- Reworked mouse left-drag rotation again: replaced the remaining simple phi/theta orbit with a virtual-trackball style incremental rotation.
+- Added a screen-roll component to the projection so diagonal mouse drags can rotate the model naturally in full 3D space.
+- Applied the same trackball logic to the main structure view and the Radiation Pattern view.
+- Updated opaque radiation-pattern projection to include the roll component.
+- Updated README navigation notes.
+
+GEFANS v0.3l
+------------
+- Changed mouse left-drag rotation in the main and Radiation Pattern views to full-space orbit rotation.
+- Removed the old theta clamp during mouse dragging, so the view can pass continuously through the poles instead of stopping at 0/180 degrees.
+- Arrow-key view rotation now wraps angles periodically instead of clamping theta.
+- Updated README with the current navigation behaviour.
+
+GEFANS v0.3k
+------------
+- Hide sweep-only controls completely when no swept outputs are loaded.
+- The Sim Results Swap Var button and frequency selector now appear only for swept runs.
+- The Radiation Pattern output/sweep selector now appears only for swept runs.
+
+GEFANS v0.3j
+------------
+- Changed Sim Results export and V/I Source Sel controls from framed menu-bars to normal GTK buttons, matching the reload-style button relief.
+- Added a dropdown arrow to the V/I Source Sel button to make the menu behaviour explicit.
+
+GEFANS v0.3i
+------------
+- Fixed GTK2/RHEL8 build failure caused by gtk_menu_bar_set_shadow_type(), which is not available in the target GTK2 headers/libraries.
+- Sim Results raised/embossed export and V/I Source Sel controls now use GTK2-compatible GtkFrame wrappers with GTK_SHADOW_OUT.
+
+GEFANS v0.3h
+------------
+- Made the Sim Results `export` and `V/I Source Sel` menu controls use a raised/embossed menu-bar shadow.
+- Moved the X-axis unit / swept-variable name to the right of the final tick label so it no longer overlaps the number.
+
+GEFANS v0.3g
+------------
+- Replaced the monochrome XBM window icon with a colour XPM icon and updated the GTK icon loading code.
+- Reworked README into a short user manual / release-notes document for the current v0.3 workflow.
+- Reordered CHANGES_GEFANS.txt so the newest versions are listed first.
+- Fixed build warnings in xwin.c get_available_output_sets() and freqplot.c axis-unit labelling.
+
+GEFANS v0.3f
+------------
+- Updated README to document the current GEFANS workflow and sweep-output support.
+- Updated CHANGES_GEFANS.txt with the latest v0.3x history.
+- Replaced icon.xbm with a new icon derived from the current GEFANS visualisation screenshot.
+
+GEFANS v0.3e
+------------
+- Moved the RP output selector from the Sim Results toolbar to the Radiation Pattern toolbar.
+- Removed the visible "RP output:" label; the selector is now a compact dropdown in the Radiation Pattern window.
+- Disabled the RP output selector when no swept outputs are loaded.
+- Added design-name window titles for the main GEFANS, Sim Results and Radiation Pattern windows.
+
+GEFANS v0.3d
+------------
+- Hide curve legend while Swap Var is enabled.
+- Connect Swap Var points with lines.
+- Align legend line samples and labels.
+- Use per-output-set colours in Smith chart.
+- Use basename/sweep labels instead of generic "main".
+- Add visible "RP output:" selector label in Sim Results toolbar.
+- Guard RP/current/near-field selection against invalid rp_index to avoid crashes.
+
+GEFANS v0.3c
+------------
+- Fixed v0.3b build errors: added missing prototypes for freqindex_preferred() and refresh_swap_controls().
+- Reduced sweep-label snprintf truncation warning.
+- Packaged tarball now contains a versioned GEFANS_v0.3c folder.
+
+GEFANS v0.3
+----
+* File->Open and CLI -i now take only the NEC input file. GEFANS automatically loads:
+  - <nec-prefix>.out, when present
+  - all swept outputs named <nec-prefix>$<var>=<value>.out
+* Sim Results can keep separate records for identical frequencies coming from different .out files, so swept runs are plotted as multiple curves instead of overwriting one another.
+* Added Swap Var controls in Sim Results: when enabled, plots use the swept variable as X at the selected frequency. When no swept .out files are found, the controls are disabled.
+* Added simple sweep legends using the <var>=<value> labels parsed from output filenames.
+
+GEFANS v0.2u
+-------------
+- NEC card builder: removed UM from NEC5 Geometry cards. UM remains available under Control cards.
+- NEC card builder: added NEC5 CW Catenary wire geometry card with fields ITG/NS/endpoints/radius/ICAT/RHM/ZM and help text.
+
+GEFANS v0.2t
+--------------
+- Changed PA insertion in the NEC card builder: PA cards are now inserted after the CE card, and after any existing PA block that immediately follows CE, instead of at the absolute top of the deck. If no CE exists, the previous leading-PA fallback is kept.
+
+GEFANS v0.2s
+- Card builder: PA parameter-definition cards are now inserted at the very beginning of the NEC deck as a leading PA block, before geometry/control cards. Multiple PA cards preserve insertion order within that top block.
+
+GEFANS v0.2s
+------------
+- Expanded the NEC5 Geometry card builder list with the remaining surface/patch-oriented cards that were still missing from the NEC5 Geometry dropdown, including SC, SM, SP and UM, alongside the existing GW/GA/GH/GM/GR/GS/GX/GE/NL/RP/QP/CY/CR/ST entries.
+- Updated the built-in help skeletons and field lists for these NEC5 geometry cards.
+
+GEFANS v0.2p
+-------------
+- Expanded the internal NEC card builder to cover the full practical NEC4/NEC5 card set used by GEFANS: geometry/comment cards, NEC4 surface cards, NEC5 surface/NL cards, and the main control/request cards.
+- Increased the card-builder field capacity from 12 to 20 fields so long cards such as NEC5 QP/ST and patch cards can expose all coordinate fields in the editor GUI.
+- Added field/help hints for the newly exposed card fields.
+
+GEFANS v0.2o
+--------------
+- Fixed editor Save and Reload View black-window/GDK_IS_DRAWABLE issue by deferring main-window backing-pixmap recreation to a safe redraw boundary instead of destroying it in configure_event while drawing may be active.
+
+GEFANS v0.2n
+---------------
+- Fixed Save and Reload View after the v0.2m deferred reload change: the idle reload now uses the full load_selected_files() path again, so the main geometry view is rebuilt correctly instead of becoming empty.
+
+GEFANS v0.2m
+------
+- Fixed editor Save and Reload View crash: reload is now deferred through GTK idle and uses reread() when the editor file is already the loaded NEC file, avoiding GTK2 option-menu/state re-entry from the editor button callback.
+
+GEFANS v0.2l
+---------------
+- Fixed a crash observed after using the internal editor and adding/reloading an RP card.
+- Removed unsafe forced gtk_option_menu_set_history() calls during editor/New Design reload paths, which could trigger a GLib g_object_ref assertion in old GTK option-menu internals.
+- Made Save and Reload View keep a private copy of the edited filename while reloading the main geometry window.
+
+GEFANS v0.2k
+--------------
+- Fixed File -> New design link error by adding the missing cmd_new_design() implementation.
+- New design now opens a save dialog, creates a minimal blank NEC deck, loads it in the main view, and opens the internal NEC editor automatically.
+
+GEFANS v0.2j
+------
+- Added File -> New design. It asks for a new NEC filename, creates a minimal blank deck, loads it in the current GEFANS view, and opens it in the internal editor.
+- Improved Save and Reload View in the internal editor so the main geometry window is refreshed immediately after saving.
+- Extended card-builder Help popups with an automatic Fields section explaining the purpose of common fields.
+
+GEFANS v0.2i
+------------
+- Fixed Card Builder compile errors by making the internal editor globals visible before card-builder callbacks.
+- Added missing <ctype.h> include for toupper().
+
+GEFANS v0.2h
+------
+- Added first internal NEC card builder framework to the GtkTextView editor.
+- Added NEC4/NEC5 radio buttons.
+- Added Geometry cards and Control cards rows with card drop-downs, dynamic field entries, Add and Help buttons.
+- Geometry cards are inserted before GE; control cards are inserted before EN.
+- Embedded first-pass help/syntax text for common NEC4/NEC5 cards.
+
+GEFANS v0.2g
+-------------
+- Front peel zoom slider now spans 0.5..40.0 in both the GTK slider and the internal clamp/logic.
+- Surface/NL decks now open directly in Surface Mesh mode so the front peel zoom control appears immediately when a surface file is loaded.
+- The front peel row visibility is refreshed immediately after opening a file from the File menu.
+
+GEFANS v0.2f
+------
+- Hide the front peel zoom slider when no surface geometry is loaded.
+- Hide the front peel zoom slider in pure wire views: View->Wire-grid and View->Wires Tag Nr.
+- The slider is shown only for filled surface-oriented views where front peeling can affect the displayed geometry.
+
+GEFANS v0.2e
+------------
+- Fixed internal NEC editor compile error by using the global main-window handle win1_widget instead of the local win1 variable.
+
+GEFANS v0.2d
+-------------
+- Added Edit menu next to View with Edit -> Edit nec file.
+- Added internal GTK TextView NEC file editor window with Save, Save and Reload View, and Close buttons.
+- The editor opens the currently displayed NEC input file without relying on an external OS editor.
+
+GEFANS v0.2c
+------
+- Added optional manual wire radius for CLI WireGrid import: `gefans --stl_msh2wg -r <value> stl_or_msh_file nec_file`. Without `-r`, the converter keeps automatic radius calculation.
+- Updated `gefans -h` usage text for the new `--stl_msh2wg -r` syntax.
+
+GEFANS v0.2b
+------------
+- Fixed read_nec_CM() option-prefix check: replaced the incorrect 9-byte memcmp against "gefans:" with a 7-byte strncmp and matching offset, removing the -Wstringop-overflow warning.
+
+GEFANS v0.2a
+------
+- Fixed run_wiregrid_default() compile error: StringBuf uses .data/.len, not .s.
+
+GEFANS v0.1
+===========
+
+Renamed the project to GEFANS, Graphical Environment For All Nec Solvers.
+
+This cleaned source tree removes legacy backup/pre-release files and builds a single executable named `gefans`.
+
+Key features carried into v0.1:
+- NEC5 cards and surface/NL mesh rendering support.
+- Mesh element, edge and node inspection tools.
+- Source/load markers for wire and surface excitations.
+- Ground-plane display.
+- Front-peel zoom slider, default 8.3, range 2.0 to 40.0.
+- Embedded STL/MSH import converters for NEC5 NL and wire-grid NEC formats.
+- Renamed UI/window/application strings to GEFANS.
+
+GEFANS v1.45 Windows/MXE buildprep14:
+- Added native Windows C parallel helper for CPU parallel runs (and basic GPU CUDA_VISIBLE_DEVICES scheduling).
+- Integrated with existing --gefans-parallel-helper path; no PowerShell/BAT required.

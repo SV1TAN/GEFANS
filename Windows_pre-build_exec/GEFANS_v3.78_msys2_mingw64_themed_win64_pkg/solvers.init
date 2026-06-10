@@ -1,0 +1,14 @@
+# GEFANS solvers init file
+solvers_directory=
+use_internal_nec2=1
+internal_nec2_threads=4
+nec2_sequential=
+nec2_multithread=
+nec2_gpu=
+nec4_sequential=
+nec4_multithread=
+nec4_gpu=
+nec5_sequential=
+nec5_multithread=
+nec5_gpu=
+server=

@@ -1,0 +1,16 @@
+# GEFANS generated build output
+/build/
+
+# Native build products if make is run manually inside source/
+/source/*.o
+/source/gefans
+/source/gefans.exe
+/source/parallel_embedded.o
+/source/NEC_SnP_extract_embedded.o
+/source/third_party/nec2c_serial/*.o
+
+# Common editor / OS noise
+*~
+*.bak
+.DS_Store
+Thumbs.db

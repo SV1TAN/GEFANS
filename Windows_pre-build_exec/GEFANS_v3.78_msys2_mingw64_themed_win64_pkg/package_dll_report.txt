@@ -1,0 +1,301 @@
+GEFANS MSYS2/MINGW64 package DLL report
+Date: Wed Jun 10 20:14:07 EEST 2026
+Version: v3.78
+MSYSTEM=MINGW64
+MINGW_PREFIX=/mingw64
+gcc: gcc.exe (Rev3, Built by MSYS2 project) 16.1.0
+gtk: 2.24.33
+openblas: 0.3.33
+
+Policy: portable dynamic MSYS2/MINGW64 folder.
+Copy gefans.exe plus runtime DLLs from /mingw64/bin into the package root.
+The themed package also bundles GTK2 runtime/theme data under gtk-runtime/mingw64.
+
+Initial ldd gefans.exe:
+	ntdll.dll => /c/WINDOWS/SYSTEM32/ntdll.dll (0x7ffaa97a0000)
+	KERNEL32.DLL => /c/WINDOWS/System32/KERNEL32.DLL (0x7ffaa8950000)
+	KERNELBASE.dll => /c/WINDOWS/System32/KERNELBASE.dll (0x7ffaa6b10000)
+	msvcrt.dll => /c/WINDOWS/System32/msvcrt.dll (0x7ffaa90e0000)
+	SHELL32.dll => /c/WINDOWS/System32/SHELL32.dll (0x7ffaa7ff0000)
+	msvcp_win.dll => /c/WINDOWS/System32/msvcp_win.dll (0x7ffaa6a30000)
+	ucrtbase.dll => /c/WINDOWS/System32/ucrtbase.dll (0x7ffaa73c0000)
+	USER32.dll => /c/WINDOWS/System32/USER32.dll (0x7ffaa7e20000)
+	win32u.dll => /c/WINDOWS/System32/win32u.dll (0x7ffaa6ae0000)
+	GDI32.dll => /c/WINDOWS/System32/GDI32.dll (0x7ffaa9210000)
+	gdi32full.dll => /c/WINDOWS/System32/gdi32full.dll (0x7ffaa7050000)
+	libgobject-2.0-0.dll => /mingw64/bin/libgobject-2.0-0.dll (0x7ffa57fa0000)
+	libgdk_pixbuf-2.0-0.dll => /mingw64/bin/libgdk_pixbuf-2.0-0.dll (0x7ffa51110000)
+	ole32.dll => /c/WINDOWS/System32/ole32.dll (0x7ffaa7790000)
+	combase.dll => /c/WINDOWS/System32/combase.dll (0x7ffaa7a90000)
+	RPCRT4.dll => /c/WINDOWS/System32/RPCRT4.dll (0x7ffaa9250000)
+	libgdk-win32-2.0-0.dll => /mingw64/bin/libgdk-win32-2.0-0.dll (0x7ffa35d70000)
+	IMM32.dll => /c/WINDOWS/System32/IMM32.dll (0x7ffaa8f90000)
+	libglib-2.0-0.dll => /mingw64/bin/libglib-2.0-0.dll (0x7ffa35be0000)
+	ADVAPI32.dll => /c/WINDOWS/System32/ADVAPI32.dll (0x7ffaa94b0000)
+	sechost.dll => /c/WINDOWS/System32/sechost.dll (0x7ffaa93f0000)
+	WS2_32.dll => /c/WINDOWS/System32/WS2_32.dll (0x7ffaa8fd0000)
+	libpango-1.0-0.dll => /mingw64/bin/libpango-1.0-0.dll (0x7ffa364c0000)
+	gdiplus.dll => /c/WINDOWS/WinSxS/amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.26100.8655_none_6ef64fdc3dc4305b/gdiplus.dll (0x7ffa92d10000)
+	libffi-8.dll => /mingw64/bin/libffi-8.dll (0x7ffaa0360000)
+	libgmodule-2.0-0.dll => /mingw64/bin/libgmodule-2.0-0.dll (0x7ffa9ca20000)
+	libintl-8.dll => /mingw64/bin/libintl-8.dll (0x7ffa48f80000)
+	libjpeg-8.dll => /mingw64/bin/libjpeg-8.dll (0x7ffa35af0000)
+	libpng16-16.dll => /mingw64/bin/libpng16-16.dll (0x7ffa35aa0000)
+	libtiff-6.dll => /mingw64/bin/libtiff-6.dll (0x7ffa35a00000)
+	libopenblas.dll => /mingw64/bin/libopenblas.dll (0x7ffa1af20000)
+	libgio-2.0-0.dll => /mingw64/bin/libgio-2.0-0.dll (0x7ffa35830000)
+	libgio-2.0-0.dll => /mingw64/bin/libgio-2.0-0.dll (0x25899f10000)
+	SHLWAPI.dll => /c/WINDOWS/System32/SHLWAPI.dll (0x7ffaa8780000)
+	libpangocairo-1.0-0.dll => /mingw64/bin/libpangocairo-1.0-0.dll (0x7ffa69f30000)
+	libgtk-win32-2.0-0.dll => /mingw64/bin/libgtk-win32-2.0-0.dll (0x7ffa1ab10000)
+	comdlg32.dll => /c/WINDOWS/System32/comdlg32.dll (0x7ffaa7510000)
+	shcore.dll => /c/WINDOWS/System32/shcore.dll (0x7ffaa7610000)
+	libfribidi-0.dll => /mingw64/bin/libfribidi-0.dll (0x7ffa5c3c0000)
+	libpcre2-8-0.dll => /mingw64/bin/libpcre2-8-0.dll (0x7ffa41590000)
+	libiconv-2.dll => /mingw64/bin/libiconv-2.dll (0x7ffa35710000)
+	zlib1.dll => /mingw64/bin/zlib1.dll (0x7ffa9e520000)
+	libcairo-2.dll => /mingw64/bin/libcairo-2.dll (0x7ffa1e9f0000)
+	libthai-0.dll => /mingw64/bin/libthai-0.dll (0x7ffa71a70000)
+	libjbig-0.dll => /mingw64/bin/libjbig-0.dll (0x7ffa69c00000)
+	libdeflate.dll => /mingw64/bin/libdeflate.dll (0x7ffa5f4f0000)
+	liblzma-5.dll => /mingw64/bin/liblzma-5.dll (0x7ffa53870000)
+	libzstd.dll => /mingw64/bin/libzstd.dll (0x7ffa1a9e0000)
+	libgcc_s_seh-1.dll => /mingw64/bin/libgcc_s_seh-1.dll (0x7ffa5af20000)
+	libharfbuzz-0.dll => /mingw64/bin/libharfbuzz-0.dll (0x7ffa1a860000)
+	libLerc.dll => /mingw64/bin/libLerc.dll (0x7ffa414c0000)
+	DNSAPI.dll => /c/WINDOWS/SYSTEM32/DNSAPI.dll (0x7ffaa5240000)
+	IPHLPAPI.DLL => /c/WINDOWS/SYSTEM32/IPHLPAPI.DLL (0x7ffaa5200000)
+	libwebp-7.dll => /mingw64/bin/libwebp-7.dll (0x7ffa1e930000)
+	libgomp-1.dll => /mingw64/bin/libgomp-1.dll (0x7ffa53810000)
+	libfontconfig-1.dll => /mingw64/bin/libfontconfig-1.dll (0x7ffa48b70000)
+	libpangoft2-1.0-0.dll => /mingw64/bin/libpangoft2-1.0-0.dll (0x7ffa5b000000)
+	COMCTL32.dll => /c/WINDOWS/WinSxS/amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.26100.8328_none_87eede957a2ccddd/COMCTL32.dll (0x7ffa94180000)
+	libpangowin32-1.0-0.dll => /mingw64/bin/libpangowin32-1.0-0.dll (0x7ffa510f0000)
+	libpangowin32-1.0-0.dll => /mingw64/bin/libpangowin32-1.0-0.dll (0x25899f10000)
+	WINSPOOL.DRV => /c/WINDOWS/SYSTEM32/WINSPOOL.DRV (0x7ffa5aa00000)
+	MSIMG32.dll => /c/WINDOWS/SYSTEM32/MSIMG32.dll (0x7ffaa0450000)
+	libatk-1.0-0.dll => /mingw64/bin/libatk-1.0-0.dll (0x7ffa49010000)
+	libpixman-1-0.dll => /mingw64/bin/libpixman-1-0.dll (0x7ffa1a7a0000)
+	libfreetype-6.dll => /mingw64/bin/libfreetype-6.dll (0x7ffa1a6d0000)
+	libwinpthread-1.dll => /mingw64/bin/libwinpthread-1.dll (0x7ffa48b50000)
+	DWrite.dll => /c/WINDOWS/SYSTEM32/DWrite.dll (0x7ffa9ee30000)
+	libdatrie-1.dll => /mingw64/bin/libdatrie-1.dll (0x7ffa9c5c0000)
+	libgraphite2.dll => /mingw64/bin/libgraphite2.dll (0x7ffa48940000)
+	USP10.dll => /c/WINDOWS/SYSTEM32/USP10.dll (0x7ffa5aad0000)
+	libstdc++-6.dll => /mingw64/bin/libstdc++-6.dll (0x7ffa1a430000)
+	libstdc++-6.dll => /mingw64/bin/libstdc++-6.dll (0x25899f10000)
+	libstdc++-6.dll => /mingw64/bin/libstdc++-6.dll (0x2589a1b0000)
+	DSPARSE.dll => /c/WINDOWS/SYSTEM32/DSPARSE.dll (0x7ffaa5c70000)
+	cfgmgr32.dll => /c/WINDOWS/SYSTEM32/cfgmgr32.dll (0x7ffaa66d0000)
+	libbrotlidec.dll => /mingw64/bin/libbrotlidec.dll (0x7ffa48b30000)
+	libsharpyuv-0.dll => /mingw64/bin/libsharpyuv-0.dll (0x7ffa48920000)
+	libexpat-1.dll => /mingw64/bin/libexpat-1.dll (0x7ffa480c0000)
+	libbz2-1.dll => /mingw64/bin/libbz2-1.dll (0x7ffa480a0000)
+	libgfortran-5.dll => /mingw64/bin/libgfortran-5.dll (0x7ffa1a080000)
+	libbrotlicommon.dll => /mingw64/bin/libbrotlicommon.dll (0x7ffa41490000)
+	libquadmath-0.dll => /mingw64/bin/libquadmath-0.dll (0x7ffa356a0000)
+
+DLL_ALL edit.dll <= /mingw64/bin/edit.dll
+DLL_ALL libLerc.dll <= /mingw64/bin/libLerc.dll
+DLL_ALL libasprintf-0.dll <= /mingw64/bin/libasprintf-0.dll
+DLL_ALL libatk-1.0-0.dll <= /mingw64/bin/libatk-1.0-0.dll
+DLL_ALL libatomic-1.dll <= /mingw64/bin/libatomic-1.dll
+DLL_ALL libb2-1.dll <= /mingw64/bin/libb2-1.dll
+DLL_ALL libbrotlicommon.dll <= /mingw64/bin/libbrotlicommon.dll
+DLL_ALL libbrotlidec.dll <= /mingw64/bin/libbrotlidec.dll
+DLL_ALL libbrotlienc.dll <= /mingw64/bin/libbrotlienc.dll
+DLL_ALL libbz2-1.dll <= /mingw64/bin/libbz2-1.dll
+DLL_ALL libcairo-2.dll <= /mingw64/bin/libcairo-2.dll
+DLL_ALL libcairo-gobject-2.dll <= /mingw64/bin/libcairo-gobject-2.dll
+DLL_ALL libcairo-script-interpreter-2.dll <= /mingw64/bin/libcairo-script-interpreter-2.dll
+DLL_ALL libcharset-1.dll <= /mingw64/bin/libcharset-1.dll
+DLL_ALL libcrypto-3-x64.dll <= /mingw64/bin/libcrypto-3-x64.dll
+DLL_ALL libdatrie-1.dll <= /mingw64/bin/libdatrie-1.dll
+DLL_ALL libdeflate.dll <= /mingw64/bin/libdeflate.dll
+DLL_ALL libexpat-1.dll <= /mingw64/bin/libexpat-1.dll
+DLL_ALL libffi-8.dll <= /mingw64/bin/libffi-8.dll
+DLL_ALL libfontconfig-1.dll <= /mingw64/bin/libfontconfig-1.dll
+DLL_ALL libformw6.dll <= /mingw64/bin/libformw6.dll
+DLL_ALL libfreetype-6.dll <= /mingw64/bin/libfreetype-6.dll
+DLL_ALL libfribidi-0.dll <= /mingw64/bin/libfribidi-0.dll
+DLL_ALL libgailutil-18.dll <= /mingw64/bin/libgailutil-18.dll
+DLL_ALL libgcc_s_seh-1.dll <= /mingw64/bin/libgcc_s_seh-1.dll
+DLL_ALL libgdk-win32-2.0-0.dll <= /mingw64/bin/libgdk-win32-2.0-0.dll
+DLL_ALL libgdk_pixbuf-2.0-0.dll <= /mingw64/bin/libgdk_pixbuf-2.0-0.dll
+DLL_ALL libgfortran-5.dll <= /mingw64/bin/libgfortran-5.dll
+DLL_ALL libgif-7.dll <= /mingw64/bin/libgif-7.dll
+DLL_ALL libgio-2.0-0.dll <= /mingw64/bin/libgio-2.0-0.dll
+DLL_ALL libgirepository-2.0-0.dll <= /mingw64/bin/libgirepository-2.0-0.dll
+DLL_ALL libglib-2.0-0.dll <= /mingw64/bin/libglib-2.0-0.dll
+DLL_ALL libgmodule-2.0-0.dll <= /mingw64/bin/libgmodule-2.0-0.dll
+DLL_ALL libgmp-10.dll <= /mingw64/bin/libgmp-10.dll
+DLL_ALL libgmpxx-4.dll <= /mingw64/bin/libgmpxx-4.dll
+DLL_ALL libgobject-2.0-0.dll <= /mingw64/bin/libgobject-2.0-0.dll
+DLL_ALL libgomp-1.dll <= /mingw64/bin/libgomp-1.dll
+DLL_ALL libgraphite2.dll <= /mingw64/bin/libgraphite2.dll
+DLL_ALL libgthread-2.0-0.dll <= /mingw64/bin/libgthread-2.0-0.dll
+DLL_ALL libgtk-win32-2.0-0.dll <= /mingw64/bin/libgtk-win32-2.0-0.dll
+DLL_ALL libharfbuzz-0.dll <= /mingw64/bin/libharfbuzz-0.dll
+DLL_ALL libharfbuzz-gobject-0.dll <= /mingw64/bin/libharfbuzz-gobject-0.dll
+DLL_ALL libharfbuzz-raster-0.dll <= /mingw64/bin/libharfbuzz-raster-0.dll
+DLL_ALL libharfbuzz-subset-0.dll <= /mingw64/bin/libharfbuzz-subset-0.dll
+DLL_ALL libharfbuzz-vector-0.dll <= /mingw64/bin/libharfbuzz-vector-0.dll
+DLL_ALL libhistory8.dll <= /mingw64/bin/libhistory8.dll
+DLL_ALL libiconv-2.dll <= /mingw64/bin/libiconv-2.dll
+DLL_ALL libintl-8.dll <= /mingw64/bin/libintl-8.dll
+DLL_ALL libisl-23.dll <= /mingw64/bin/libisl-23.dll
+DLL_ALL libjbig-0.dll <= /mingw64/bin/libjbig-0.dll
+DLL_ALL libjpeg-8.dll <= /mingw64/bin/libjpeg-8.dll
+DLL_ALL liblzma-5.dll <= /mingw64/bin/liblzma-5.dll
+DLL_ALL liblzo2-2.dll <= /mingw64/bin/liblzo2-2.dll
+DLL_ALL libmenuw6.dll <= /mingw64/bin/libmenuw6.dll
+DLL_ALL libmpc-3.dll <= /mingw64/bin/libmpc-3.dll
+DLL_ALL libmpdec++-4.dll <= /mingw64/bin/libmpdec++-4.dll
+DLL_ALL libmpdec-4.dll <= /mingw64/bin/libmpdec-4.dll
+DLL_ALL libmpfr-6.dll <= /mingw64/bin/libmpfr-6.dll
+DLL_ALL libncurses++w6.dll <= /mingw64/bin/libncurses++w6.dll
+DLL_ALL libncursesw6.dll <= /mingw64/bin/libncursesw6.dll
+DLL_ALL libopenblas.dll <= /mingw64/bin/libopenblas.dll
+DLL_ALL libpanelw6.dll <= /mingw64/bin/libpanelw6.dll
+DLL_ALL libpango-1.0-0.dll <= /mingw64/bin/libpango-1.0-0.dll
+DLL_ALL libpangocairo-1.0-0.dll <= /mingw64/bin/libpangocairo-1.0-0.dll
+DLL_ALL libpangoft2-1.0-0.dll <= /mingw64/bin/libpangoft2-1.0-0.dll
+DLL_ALL libpangowin32-1.0-0.dll <= /mingw64/bin/libpangowin32-1.0-0.dll
+DLL_ALL libpcre2-16-0.dll <= /mingw64/bin/libpcre2-16-0.dll
+DLL_ALL libpcre2-32-0.dll <= /mingw64/bin/libpcre2-32-0.dll
+DLL_ALL libpcre2-8-0.dll <= /mingw64/bin/libpcre2-8-0.dll
+DLL_ALL libpcre2-posix-3.dll <= /mingw64/bin/libpcre2-posix-3.dll
+DLL_ALL libpixman-1-0.dll <= /mingw64/bin/libpixman-1-0.dll
+DLL_ALL libpng16-16.dll <= /mingw64/bin/libpng16-16.dll
+DLL_ALL libpython3.14.dll <= /mingw64/bin/libpython3.14.dll
+DLL_ALL libpython3.dll <= /mingw64/bin/libpython3.dll
+DLL_ALL libquadmath-0.dll <= /mingw64/bin/libquadmath-0.dll
+DLL_ALL libreadline8.dll <= /mingw64/bin/libreadline8.dll
+DLL_ALL librsvg-2-2.dll <= /mingw64/bin/librsvg-2-2.dll
+DLL_ALL libsharpyuv-0.dll <= /mingw64/bin/libsharpyuv-0.dll
+DLL_ALL libsqlite3-0.dll <= /mingw64/bin/libsqlite3-0.dll
+DLL_ALL libssl-3-x64.dll <= /mingw64/bin/libssl-3-x64.dll
+DLL_ALL libstdc++-6.dll <= /mingw64/bin/libstdc++-6.dll
+DLL_ALL libsystre-0.dll <= /mingw64/bin/libsystre-0.dll
+DLL_ALL libtermcap-0.dll <= /mingw64/bin/libtermcap-0.dll
+DLL_ALL libthai-0.dll <= /mingw64/bin/libthai-0.dll
+DLL_ALL libtiff-6.dll <= /mingw64/bin/libtiff-6.dll
+DLL_ALL libtiffxx-6.dll <= /mingw64/bin/libtiffxx-6.dll
+DLL_ALL libtre-5.dll <= /mingw64/bin/libtre-5.dll
+DLL_ALL libturbojpeg.dll <= /mingw64/bin/libturbojpeg.dll
+DLL_ALL libwebp-7.dll <= /mingw64/bin/libwebp-7.dll
+DLL_ALL libwebpdecoder-3.dll <= /mingw64/bin/libwebpdecoder-3.dll
+DLL_ALL libwebpdemux-2.dll <= /mingw64/bin/libwebpdemux-2.dll
+DLL_ALL libwebpmux-3.dll <= /mingw64/bin/libwebpmux-3.dll
+DLL_ALL libwinpthread-1.dll <= /mingw64/bin/libwinpthread-1.dll
+DLL_ALL libxml2-16.dll <= /mingw64/bin/libxml2-16.dll
+DLL_ALL libxxhash.dll <= /mingw64/bin/libxxhash.dll
+DLL_ALL libzstd.dll <= /mingw64/bin/libzstd.dll
+DLL_ALL tcl86.dll <= /mingw64/bin/tcl86.dll
+DLL_ALL tk86.dll <= /mingw64/bin/tk86.dll
+DLL_ALL zlib1.dll <= /mingw64/bin/zlib1.dll
+EXE_HELPER gspawn-win64-helper.exe <= /mingw64/bin/gspawn-win64-helper.exe
+EXE_HELPER gspawn-win64-helper-console.exe <= /mingw64/bin/gspawn-win64-helper-console.exe
+
+Packaged MINGW64 DLL count: 99
+
+Packaged DLL list:
+edit.dll
+libLerc.dll
+libasprintf-0.dll
+libatk-1.0-0.dll
+libatomic-1.dll
+libb2-1.dll
+libbrotlicommon.dll
+libbrotlidec.dll
+libbrotlienc.dll
+libbz2-1.dll
+libcairo-2.dll
+libcairo-gobject-2.dll
+libcairo-script-interpreter-2.dll
+libcharset-1.dll
+libcrypto-3-x64.dll
+libdatrie-1.dll
+libdeflate.dll
+libexpat-1.dll
+libffi-8.dll
+libfontconfig-1.dll
+libformw6.dll
+libfreetype-6.dll
+libfribidi-0.dll
+libgailutil-18.dll
+libgcc_s_seh-1.dll
+libgdk-win32-2.0-0.dll
+libgdk_pixbuf-2.0-0.dll
+libgfortran-5.dll
+libgif-7.dll
+libgio-2.0-0.dll
+libgirepository-2.0-0.dll
+libglib-2.0-0.dll
+libgmodule-2.0-0.dll
+libgmp-10.dll
+libgmpxx-4.dll
+libgobject-2.0-0.dll
+libgomp-1.dll
+libgraphite2.dll
+libgthread-2.0-0.dll
+libgtk-win32-2.0-0.dll
+libharfbuzz-0.dll
+libharfbuzz-gobject-0.dll
+libharfbuzz-raster-0.dll
+libharfbuzz-subset-0.dll
+libharfbuzz-vector-0.dll
+libhistory8.dll
+libiconv-2.dll
+libintl-8.dll
+libisl-23.dll
+libjbig-0.dll
+libjpeg-8.dll
+liblzma-5.dll
+liblzo2-2.dll
+libmenuw6.dll
+libmpc-3.dll
+libmpdec++-4.dll
+libmpdec-4.dll
+libmpfr-6.dll
+libncurses++w6.dll
+libncursesw6.dll
+libopenblas.dll
+libpanelw6.dll
+libpango-1.0-0.dll
+libpangocairo-1.0-0.dll
+libpangoft2-1.0-0.dll
+libpangowin32-1.0-0.dll
+libpcre2-16-0.dll
+libpcre2-32-0.dll
+libpcre2-8-0.dll
+libpcre2-posix-3.dll
+libpixman-1-0.dll
+libpng16-16.dll
+libpython3.14.dll
+libpython3.dll
+libquadmath-0.dll
+libreadline8.dll
+librsvg-2-2.dll
+libsharpyuv-0.dll
+libsqlite3-0.dll
+libssl-3-x64.dll
+libstdc++-6.dll
+libsystre-0.dll
+libtermcap-0.dll
+libthai-0.dll
+libtiff-6.dll
+libtiffxx-6.dll
+libtre-5.dll
+libturbojpeg.dll
+libwebp-7.dll
+libwebpdecoder-3.dll
+libwebpdemux-2.dll
+libwebpmux-3.dll
+libwinpthread-1.dll
+libxml2-16.dll
+libxxhash.dll
+libzstd.dll
+tcl86.dll
+tk86.dll
+zlib1.dll

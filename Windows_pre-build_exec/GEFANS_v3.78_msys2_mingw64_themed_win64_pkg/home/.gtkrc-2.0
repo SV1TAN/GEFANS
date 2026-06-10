@@ -1,0 +1,4 @@
+# GEFANS portable GTK2 theme fallback.
+gtk-theme-name = "MS-Windows"
+gtk-font-name = "Segoe UI 9"
+gtk-toolbar-style = GTK_TOOLBAR_ICONS
