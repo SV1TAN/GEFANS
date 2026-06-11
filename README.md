@@ -11,6 +11,20 @@ GEFANS includes practical compatibility support for many existing 4nec2-style de
 
 The current source tree keeps application source code under `source/` and uses `build/` only for generated build work and packages. Build scripts stage their work directly under `build/<script-name>/` so that the repository root and `source/` tree remain clean.
 
+## Screenshots
+
+### Cavity filter: NEC5 surface/wire structure and S-parameter results
+
+![Cavity filter structure and S-parameter results](screenshots/Cavity_filter.png)
+
+### Horn antenna: geometry view and NEC output results
+
+![Horn antenna geometry and NEC output results](screenshots/Horn_Antenna_1.png)
+
+### Horn antenna: geometry view and radiation pattern
+
+![Horn antenna geometry and radiation pattern](screenshots/Horn_Antenna_2.png)
+
 
 **2\. Compiling and running guides for Linux and Windows:**
 
